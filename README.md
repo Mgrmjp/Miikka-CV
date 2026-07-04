@@ -2,7 +2,7 @@
 
 Static [Astro](https://astro.build/) site: Finnish portfolio homepage plus a dedicated CV page and downloadable PDF. Content lives in one TypeScript data file; build output is plain HTML/CSS for any static host.
 
-**Live:** [miikkamakela.fi](https://miikkamakela.fi) (configured in `astro.config.mjs`)
+**Live:** [miikkama.work](https://miikkama.work) (configured in `astro.config.mjs`)
 
 **Repo:** [github.com/Mgrmjp/Miikka-CV](https://github.com/Mgrmjp/Miikka-CV)
 
@@ -20,7 +20,7 @@ Static [Astro](https://astro.build/) site: Finnish portfolio homepage plus a ded
 - Astro 6 (static output)
 - TypeScript (`src/data/profile.ts` as single source of truth)
 - CSS only (no component framework)
-- Google Fonts: Plus Jakarta Sans + DM Sans
+- Fonts: Pretendard (headings) + iA Writer Quattro (body)
 
 ## Requirements
 
@@ -117,14 +117,13 @@ npm run deploy
 `wrangler deploy --config dist/server/wrangler.json` (the adapter-generated
 config carries `main`, assets, routes and D1/KV/Images bindings).
 
-The CI deploy needs a `CLOUDFLARE_API_TOKEN` repo secret (account
-`REDACTED`) with these scopes:
+The CI deploy needs a `CLOUDFLARE_API_TOKEN` repo secret with these scopes:
 
 - Account · Workers Scripts · Edit
 - Account · Workers KV Storage · Edit
 - Account · D1 · Edit
 - Account · Cloudflare Images · Edit
-- Zone · Workers Routes · Edit (zone: `miikkama.work`)
+- Zone · Workers Routes · Edit
 
 Set production URL in `astro.config.mjs` (`site`) if the domain changes.
 
