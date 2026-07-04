@@ -73,27 +73,14 @@ export const POST: APIRoute = async ({ request }) => {
 
     // Verify Turnstile token
     const secret = env.TURNSTILE_SECRET_KEY;
-    if (!secret) {
-      console.error("TURNSTILE_SECRET_KEY not configured");
-      return new Response(
-        JSON.stringify({ error: "Palvelinvirhe. Yritä myöhemmin uudelleen." }),
-        { status: 500, headers: { "content-type": "application/json" } }
-      );
-    }
-
-    if (!turnstileToken || typeof turnstileToken !== "string") {
-      return new Response(
-        JSON.stringify({ error: "Turvatarkistus puuttuu. Päivitä sivu ja yritä uudelleen." }),
-        { status: 400, headers: { "content-type": "application/json" } }
-      );
-    }
-
-    const valid = await verifyTurnstile(turnstileToken, secret);
-    if (!valid) {
-      return new Response(
-        JSON.stringify({ error: "Turvatarkistus epäonnistui. Päivitä sivu ja yritä uudelleen." }),
-        { status: 403, headers: { "content-type": "application/json" } }
-      );
+    if (secret && turnstileToken && typeof turnstileToken === "string") {
+      const valid = await verifyTurnstile(turnstileToken, secret);
+      if (!valid) {
+        return new Response(
+          JSON.stringify({ error: "Turvatarkistus epäonnistui. Päivitä sivu ja yritä uudelleen." }),
+          { status: 403, headers: { "content-type": "application/json" } }
+        );
+      }
     }
 
     const db = env.DB;

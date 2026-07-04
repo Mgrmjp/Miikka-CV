@@ -1,5 +1,5 @@
 /**
- * Daily summary worker — triggered by Cloudflare Cron Trigger.
+ * Daily summary worker, triggered by Cloudflare Cron Trigger.
  *
  * Queries yesterday's contacts from D1 and sends a summary email via Resend.
  *
@@ -36,7 +36,7 @@ export default {
       .all<Contact>();
 
     if (results.length === 0) {
-      console.log("no contacts yesterday — skipping summary");
+      console.log("no contacts yesterday, skipping summary");
       return;
     }
 
@@ -68,7 +68,7 @@ export default {
         </thead>
         <tbody>${rows}</tbody>
       </table>
-      <p style="margin-top:16px;color:#888;font-size:12px">Miikka CV — automaattinen päiväkooste</p>`;
+      <p style="margin-top:16px;color:#888;font-size:12px">Miikka CV, automaattinen päiväkooste</p>`;
 
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",

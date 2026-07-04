@@ -10,6 +10,8 @@ import SiteHeader from "../components/SiteHeader.astro";
 import StoryArticle from "../components/StoryArticle.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import ContactForm from "../components/ContactForm.astro";
+import ArticleCard from "../components/ArticleCard.astro";
+import { getCollection } from "astro:content";
 import {
   about,
   contactCta,
@@ -23,6 +25,12 @@ import {
   profile,
   stories
 } from "../data/profile";
+
+const allArticles = await getCollection("articles");
+const latestArticles = allArticles
+  .filter((a) => !a.data.draft)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 2);
 ---
 
 <BaseLayout
@@ -144,6 +152,28 @@ import {
         </div>
       </Section>
     </div>
+
+    {latestArticles.length > 0 && (
+      <div class="teaser-band" id="ajatuksia">
+        <div class="container">
+          <Section label="Ajatuksia" title="Pohdintaa WordPressista, suorituskyvystä ja käytännön ongelmanratkaisusta" intro="Kirjoitan ylös oppeja, joita törmään oikeissa tuotantoympäristöissä.">
+            <div class="teaser-grid">
+              {latestArticles.map((a) => (
+                <ArticleCard
+                  slug={a.id.replace(/\.md$/, "")}
+                  title={a.data.title}
+                  description={a.data.description}
+                  pubDate={a.data.pubDate}
+                />
+              ))}
+            </div>
+            <div class="teaser__cta">
+              <a href="/ajatuksia" class="btn btn--secondary">Lue kaikki kirjoitukset</a>
+            </div>
+          </Section>
+        </div>
+      </div>
+    )}
 
     <div class="contact-band" id="yhteys">
       <div class="container">

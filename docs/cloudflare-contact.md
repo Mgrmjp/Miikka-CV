@@ -124,7 +124,7 @@ wrangler dev --d1 DB=miikkacv-contacts
 
 | Tiedosto | Tehtävä |
 |----------|---------|
-| `src/pages/api/contact.ts` | POST /api/contact — validoi + Turnstile-verify + tallenna D1:een |
+| `src/pages/api/contact.ts` | POST /api/contact: validoi + Turnstile-verify + tallenna D1:een |
 | `src/components/ContactForm.astro` | Lomake + Turnstile-widget + JS-fetch + tietosuojateksti |
 | `workers/daily-summary.ts` | Cron: hakee eilisen contactit, lähettää Resendillä |
 | `workers/wrangler.toml` | Cron-workerin konffi + cron trigger |

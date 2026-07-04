@@ -1,0 +1,89 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import FooterViz from "../components/FooterViz.astro";
+import { navPortfolio, profile } from "../data/profile";
+
+type Props = {
+  title: string;
+  description: string;
+  pubDate: Date;
+  updatedDate?: Date;
+  tags?: readonly string[];
+  readingMinutes: number;
+  ogImage?: string;
+  next?: { href: string; title: string };
+};
+
+const {
+  title,
+  description,
+  pubDate,
+  updatedDate,
+  tags = [],
+  readingMinutes,
+  ogImage,
+  next
+} = Astro.props;
+
+const dateFmt = new Intl.DateTimeFormat("fi", {
+  day: "numeric",
+  month: "long",
+  year: "numeric"
+});
+---
+
+<BaseLayout
+  title={`${title} – ${profile.name}`}
+  description={description}
+  ogImage={ogImage}
+  ogType="article"
+>
+  <link slot="head" rel="preload" href="/fonts/Newsreader-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <SiteHeader navItems={navPortfolio} ctaVariant="secondary" />
+
+  <main id="main">
+    <article class="article">
+      <header class="article__head">
+        <p class="eyebrow article__eyebrow">{dateFmt.format(pubDate)}</p>
+        <h1 class="article__title">{title}</h1>
+        <p class="article__ingress">{description}</p>
+        <p class="article__meta">
+          <span>{readingMinutes} min lukuaika</span>
+          {updatedDate && (
+            <span class="article__meta-sep">·</span>
+          )}
+          {updatedDate && (
+            <span>Päivitetty {dateFmt.format(updatedDate)}</span>
+          )}
+        </p>
+      </header>
+
+      <div class="prose-article">
+        <slot />
+      </div>
+
+      {
+        (tags && tags.length > 0) && (
+          <ul class="article__tags" aria-label="Avainsanat">
+            {tags.map((tag) => <li>{tag}</li>)}
+          </ul>
+        )
+      }
+
+      <footer class="article__foot">
+        {next ? (
+          <a class="article__next" href={next.href}>
+            <span class="article__next-label">Lue seuraavaksi</span>
+            <span class="article__next-title">{next.title}</span>
+          </a>
+        ) : (
+          <a class="article__back" href="/ajatuksia">← Kaikki kirjoitukset</a>
+        )}
+        <a class="article__cta btn btn--primary" href="/#yhteys">Kerro, missä autan</a>
+      </footer>
+    </article>
+  </main>
+
+  <FooterViz />
+</BaseLayout>
