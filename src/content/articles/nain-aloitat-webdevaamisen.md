@@ -119,9 +119,72 @@ Vältä projektipolkua tyyliin:
 
 Se voi toimia, mutta se on usein hitaampi ja ärsyttävämpi. Jos haluat lisää pieniä outoja ongelmia elämääsi, niihin löytyy muitakin harrastuksia.
 
+### WSL2:n perusasetukset
+
+Kun Ubuntu on asennettu, tee nämä heti:
+
+Aja päivitykset:
+
+```bash
+sudo apt update && sudo apt upgrade -y
+```
+
+Asenna peruspaketit:
+
+```bash
+sudo apt install -y curl git unzip zsh nano
+```
+
+Aseta Git, jos et ole vielä:
+
+```bash
+git config --global user.name "Nimi"
+git config --global user.email "email@example.com"
+```
+
+Luo SSH-avain GitHubia varten:
+
+```bash
+ssh-keygen -t ed25519 -C "email@example.com"
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_ed25519
+cat ~/.ssh/id_ed25519.pub
+```
+
+Kopioi julkinen avain ja lisää se GitHubiin: Settings → SSH and GPG keys → New SSH key.
+
+Testaa yhteys:
+
+```bash
+ssh -T git@github.com
+```
+
+Jos näet "Hi username! You've successfully authenticated", kaikki toimii.
+
+### WSL2:n rajoitukset
+
+WSL2 ei ole täydellinen Linux. Muutama juttu, jotka kannattaa tietää:
+
+- GUI-sovellukset toimivat, mutta ne ovat hitaampia kuin natiivissa Linuxissa.
+- `systemd` toimii nykyään oletuksena, mutta vanhemmissa WSL2-versioissa se pitää ottaa käyttöön erikseen.
+- Verkkoyhteys voi joskus hävitä, jos Windowsin verkkoasetukset muuttuvat. Ratkaisu: `wsl --shutdown` ja käynnistä uudelleen.
+- Windows Defender voi hidastaa tiedosto-operaatioita WSL2:n kanssa. Poikkeukset kannattaa lisätä Windows Defenderin asetuksista.
+
+Jos WSL2 tuntuu liian rajoittavalta, Dual Boot on seuraava askel. Mutta aloittelijalle WSL2 riittää hyvin.
+
 ## Asenna peruspaketit Ubuntuun
 
-Kun olet Ubuntun sisällä, aloita peruspaketeista:
+Kun olet Ubuntun sisällä, ensimmäinen `sudo` kysyy salasanaa. Jos et ole vielä asettanut salasanaa, Ubuntu pyytää sitä heti.
+
+Aseta salasana heti ekalla kerralla:
+
+```bash
+passwd
+```
+
+Tee siitä sellainen, jonka muistat. `sudo` kysyy sitä usein, eikä kukaan halua kaivaa lompakkoa joka kerta kun asennetaan paketti.
+
+Sen jälkeen aloita peruspaketeista:
 
 ```bash
 sudo apt update
@@ -570,6 +633,50 @@ Minimiharjoitus:
 - Tee varmuuskopio.
 - Riko jokin pieni asia.
 - Korjaa se.
+
+### Aloituspalvelin ja root-salasana
+
+Kun luot VPS:n Hetznerissä tai DigitalOceanissa, saat yleensä sähköpostiin root-käyttäjän salasanan tai SSH-avaimen.
+
+Vaihda root-salasana heti ensimmäisellä kerralla:
+
+```bash
+passwd
+```
+
+Luo oma käyttäjä, ettei kaikkea tehdä rootilla:
+
+```bash
+adduser oma-nimi
+usermod -aG sudo oma-nimi
+```
+
+Kirjaudu ulos ja kirjaudu takaisin omalla käyttäjällä:
+
+```bash
+ssh oma-nimi@SERVERIN_IP
+```
+
+Root-kirjautuminen kannattaa poistaa käytöstä. Avaa SSH-config:
+
+```bash
+sudo nano /etc/ssh/sshd_config
+```
+
+Muuta:
+
+```text
+PermitRootLogin no
+PasswordAuthentication no
+```
+
+Käynnistä SSH uudelleen:
+
+```bash
+sudo systemctl restart sshd
+```
+
+Nyt palvelimelle pääsee vain SSH-avaimella, ei salasanalla.
 
 SSH-yhteys näyttää esimerkiksi tältä:
 
