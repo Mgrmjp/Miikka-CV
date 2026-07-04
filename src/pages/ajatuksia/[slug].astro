@@ -1,0 +1,47 @@
+---
+import { getCollection, render } from "astro:content";
+import ArticleLayout from "@layouts/ArticleLayout.astro";
+
+export async function getStaticPaths() {
+  const articles = await getCollection("articles");
+  
+  const published = articles
+    .filter((a) => !a.data.draft)
+    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+  return published.map((article, _index) => {
+    const slug = article.id.replace(/\.md$/, "");
+    return {
+      params: { slug },
+      props: { article, published }
+    };
+  });
+}
+
+const { article, published } = Astro.props;
+const { Content } = await render(article);
+
+// Reading time (~180 wpm for Finnish)
+const wordCount = article.body.split(/\s+/).length;
+const readingMinutes = Math.max(1, Math.round(wordCount / 180));
+
+// Next article (most recent after this one)
+const currentIndex = published.findIndex((a) => a.id === article.id);
+const nextArticle = published[currentIndex + 1];
+const next = nextArticle
+  ? { href: `/ajatuksia/${nextArticle.id.replace(/\.md$/, "")}`, title: nextArticle.data.title }
+  : undefined;
+---
+
+<ArticleLayout
+  title={article.data.title}
+  description={article.data.description}
+  pubDate={article.data.pubDate}
+  updatedDate={article.data.updatedDate}
+  tags={article.data.tags}
+  readingMinutes={readingMinutes}
+  ogImage={article.data.ogImage}
+  next={next}
+>
+  <Content />
+</ArticleLayout>

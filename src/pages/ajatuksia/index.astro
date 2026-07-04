@@ -1,0 +1,84 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import SiteHeader from "@components/SiteHeader.astro";
+import FooterViz from "@components/FooterViz.astro";
+import ArticleCard from "@components/ArticleCard.astro";
+import { navPortfolio, profile } from "@data/profile";
+
+const allArticles = await getCollection("articles");
+const published = allArticles
+  .filter((a) => !a.data.draft)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<BaseLayout
+  title="Ajatuksia – Miikka Mäkelä"
+  description="Pohdintaa WordPressista, suorituskyvystä ja käytännön ongelmanratkaisusta."
+>
+  <SiteHeader navItems={navPortfolio} ctaVariant="secondary" />
+
+  <main id="main" class="page-articles">
+    <div class="container articles-container">
+      <header class="articles__head">
+        <p class="eyebrow">Kirjoitukset</p>
+        <h1>Ajatuksia</h1>
+        <p class="articles__intro">Pohdintaa WordPressista, suorituskyvystä ja käytännön ongelmanratkaisusta.</p>
+      </header>
+
+      <section class="articles__list" aria-label="Kirjoitukset">
+        {published.map((article) => (
+          <ArticleCard
+            slug={article.id.replace(/\.md$/, "")}
+            title={article.data.title}
+            description={article.data.description}
+            pubDate={article.data.pubDate}
+            tags={article.data.tags}
+          />
+        ))}
+      </section>
+    </div>
+  </main>
+
+  <FooterViz />
+</BaseLayout>
+
+<style>
+  .articles-container {
+    max-width: 44rem;
+    padding-block: var(--space-section) var(--space-2xl);
+  }
+
+  .articles__head {
+    margin-bottom: 3.5rem;
+  }
+
+  .articles__head h1 {
+    font-size: clamp(2rem, 4.5vw, 2.75rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+  }
+
+  .articles__intro {
+    color: var(--color-muted);
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+
+  .articles__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .articles__list :global(.article-card) {
+    padding-block: 2rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .articles__list :global(.article-card:last-child) {
+    border-bottom: 1px solid var(--color-border);
+  }
+</style>

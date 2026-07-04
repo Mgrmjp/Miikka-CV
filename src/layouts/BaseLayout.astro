@@ -6,12 +6,18 @@ import { profile } from "../data/profile";
 type Props = {
   title?: string;
   description?: string;
+  ogImage?: string;
+  ogType?: string;
 };
 
 const {
   title = profile.metaTitle,
-  description = profile.metaDescription
+  description = profile.metaDescription,
+  ogImage,
+  ogType = "website"
 } = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
 const { latitude, longitude } = profile.coordinates;
 const personSchema = {
@@ -48,20 +54,22 @@ const personSchema = {
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="canonical" href={canonicalURL} />
 
-    <link rel="preload" href="/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/SpaceGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={Astro.site?.toString()} />
-    <meta property="og:image" content={new URL(profile.avatar, Astro.site).toString()} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:url" content={canonicalURL.toString()} />
+    <meta property="og:image" content={new URL(ogImage ?? profile.avatar, Astro.site).toString()} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="geo.region" content="FI-08" />
     <meta name="geo.placename" content="Jyväskylä" />
     <meta name="geo.position" content={`${latitude};${longitude}`} />
     <meta name="ICBM" content={`${latitude}, ${longitude}`} />
     <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+    <slot name="head" />
   </head>
   <body>
     <a class="skip-link" href="#main">Siirry sisältöön</a>

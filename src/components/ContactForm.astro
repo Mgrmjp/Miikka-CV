@@ -6,6 +6,7 @@ interface Props {
 }
 
 const { class: className, turnstileSiteKey = "0x4AAAAAAA0xEXAMPLE" } = Astro.props;
+const hasTurnstile = Boolean(turnstileSiteKey) && turnstileSiteKey !== "0x4AAAAAAA0xEXAMPLE";
 ---
 
 <form
@@ -13,6 +14,7 @@ const { class: className, turnstileSiteKey = "0x4AAAAAAA0xEXAMPLE" } = Astro.pro
   method="POST"
   action="/api/contact"
   data-contact-form
+  data-has-turnstile={hasTurnstile ? "true" : "false"}
 >
   <div class="contact-form__field">
     <label class="contact-form__label" for="contact-name">Nimi</label>
@@ -64,16 +66,18 @@ const { class: className, turnstileSiteKey = "0x4AAAAAAA0xEXAMPLE" } = Astro.pro
 
   <p class="contact-form__privacy">
     Tiedot tallennetaan vain vastaamista varten ja poistuvat 12 kk kuluttua.
-    Turnstile suojaa roskapostilta.
+    {hasTurnstile && " Turnstile suojaa roskapostilta."}
   </p>
 
-  <div
-    class="cf-turnstile"
-    data-sitekey={turnstileSiteKey}
-    data-theme="light"
-    data-size="invisible"
-    data-callback="turnstileCallback"
-  ></div>
+  {hasTurnstile && (
+    <div
+      class="cf-turnstile"
+      data-sitekey={turnstileSiteKey}
+      data-theme="light"
+      data-size="invisible"
+      data-callback="turnstileCallback"
+    ></div>
+  )}
 </form>
 
 <script>
@@ -83,30 +87,31 @@ const { class: className, turnstileSiteKey = "0x4AAAAAAA0xEXAMPLE" } = Astro.pro
 
     const submitBtn = form.querySelector<HTMLButtonElement>(".contact-form__submit");
     const status = form.querySelector<HTMLElement>(".contact-form__status");
+    if (!submitBtn || !status) return;
+
+    const hasTurnstile = form.dataset.hasTurnstile === "true";
     const turnstileDiv = form.querySelector<HTMLElement>(".cf-turnstile");
-    if (!submitBtn || !status || !turnstileDiv) return;
-
-    if (!document.querySelector('script[src*="turnstile"]')) {
-      const s = document.createElement("script");
-      s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?onload=_turnstileLoaded&render=explicit";
-      s.async = true;
-      s.defer = true;
-      document.head.appendChild(s);
-    }
-
     let widgetId: string | null = null;
 
-    (window as any)._turnstileLoaded = () => {
-      if (turnstileDiv) {
-        widgetId = (window as any).turnstile.render(turnstileDiv, {
-          sitekey: turnstileDiv.getAttribute("data-sitekey"),
-          callback: () => {},
-        });
+    if (hasTurnstile && turnstileDiv) {
+      if (!document.querySelector('script[src*="turnstile"]')) {
+        const s = document.createElement("script");
+        s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?onload=_turnstileLoaded&render=explicit";
+        s.async = true;
+        s.defer = true;
+        document.head.appendChild(s);
       }
-    };
 
-    if ((window as any).turnstile) {
-      if (turnstileDiv && !widgetId) {
+      (window as any)._turnstileLoaded = () => {
+        if (turnstileDiv) {
+          widgetId = (window as any).turnstile.render(turnstileDiv, {
+            sitekey: turnstileDiv.getAttribute("data-sitekey"),
+            callback: () => {},
+          });
+        }
+      };
+
+      if ((window as any).turnstile && !widgetId) {
         widgetId = (window as any).turnstile.render(turnstileDiv, {
           sitekey: turnstileDiv.getAttribute("data-sitekey"),
           callback: () => {},
@@ -114,28 +119,28 @@ const { class: className, turnstileSiteKey = "0x4AAAAAAA0xEXAMPLE" } = Astro.pro
       }
     }
 
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-
-      if (!widgetId || !(window as any).turnstile) {
-        status.hidden = false;
-        status.textContent = "Turvatarkistus ei ole vielä valmis. Yritä hetken kuluttua.";
-        status.classList.add("contact-form__status--error");
-        return;
-      }
-
+    async function getTurnstileToken(): Promise<string | null> {
+      if (!hasTurnstile || !widgetId || !(window as any).turnstile) return null;
       let token = (window as any).turnstile.getResponse(widgetId);
       if (!token) {
         (window as any).turnstile.execute(widgetId);
         await new Promise((r) => setTimeout(r, 1500));
       }
+      return (window as any).turnstile.getResponse(widgetId);
+    }
 
-      const tokenFinal = (window as any).turnstile.getResponse(widgetId);
-      if (!tokenFinal) {
-        status.hidden = false;
-        status.textContent = "Turvatarkistus epäonnistui. Päivitä sivu ja yritä uudelleen.";
-        status.classList.add("contact-form__status--error");
-        return;
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      let turnstileToken: string | null = null;
+      if (hasTurnstile) {
+        turnstileToken = await getTurnstileToken();
+        if (!turnstileToken) {
+          status.hidden = false;
+          status.textContent = "Turvatarkistus epäonnistui. Päivitä sivu ja yritä uudelleen.";
+          status.classList.add("contact-form__status--error");
+          return;
+        }
       }
 
       const data = new FormData(form);
@@ -143,7 +148,7 @@ const { class: className, turnstileSiteKey = "0x4AAAAAAA0xEXAMPLE" } = Astro.pro
         name: data.get("name"),
         email: data.get("email"),
         message: data.get("message"),
-        turnstileToken: tokenFinal,
+        ...(turnstileToken ? { turnstileToken } : {}),
       });
 
       submitBtn.disabled = true;
@@ -165,16 +170,16 @@ const { class: className, turnstileSiteKey = "0x4AAAAAAA0xEXAMPLE" } = Astro.pro
           status.textContent = "Viesti lähetetty! Vastaan yleensä arkipäivisin.";
           status.classList.add("contact-form__status--success");
           form.reset();
-          (window as any).turnstile.reset(widgetId);
+          if (widgetId && (window as any).turnstile) (window as any).turnstile.reset(widgetId);
         } else {
           status.textContent = json.error || "Lähetys epäonnistui. Yritä uudelleen.";
           status.classList.add("contact-form__status--error");
-          (window as any).turnstile.reset(widgetId);
+          if (widgetId && (window as any).turnstile) (window as any).turnstile.reset(widgetId);
         }
       } catch {
         status.textContent = "Verkkovirhe. Tarkista yhteys ja yritä uudelleen.";
         status.classList.add("contact-form__status--error");
-        (window as any).turnstile.reset(widgetId);
+        if (widgetId && (window as any).turnstile) (window as any).turnstile.reset(widgetId);
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = "Lähetä";

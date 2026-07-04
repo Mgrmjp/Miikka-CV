@@ -307,7 +307,7 @@ export const featuredClients = [
     name: "World Vision Suomi",
     url: "https://www.worldvision.fi/",
     summary:
-      "Verkkopalvelun ylläpito ja jatkuva kehitys Huolenpidossa: saavutettavuus, turvallisuus ja toimintavarmuus — lahjoitusten, liidien ja viestinnän kriittisessä risteyksessä."
+      "Verkkopalvelun ylläpito ja jatkuva kehitys Huolenpidossa: saavutettavuus, turvallisuus ja toimintavarmuus lahjoitusten, liidien ja viestinnän kriittisessä risteyksessä."
   },
   {
     name: "Burger King Suomi",
@@ -354,7 +354,7 @@ export const cvCaseStudies = [
       "Tuotteet hävisivät kieliversioista importin jälkeen tietyllä kellonajalla.",
     work:
       "Jäljitin PIM-, kategoria- ja tag-ristiriidat sekä aikavyöhykelogiikan. Säädin näkyvyyden importin ympärille.",
-    result: "Tuotteet pysyvät myynnissä kaikilla kielillä. Importti ei enää piilota varastoa — vähemmän tukipyyntöjä, enemmän myyntiä.",
+    result: "Tuotteet pysyvät myynnissä kaikilla kielillä. Importti ei enää piilota varastoa, jolloin tukipyyntöjä tulee vähemmän ja myynti kasvaa.",
     tags: ["WooCommerce", "WP All Import", "WPML", "PIM"]
   }
 ] as const;
@@ -425,6 +425,7 @@ export const contactCta = {
 
 export const navPortfolio = [
   { href: "#tyonaytteet", label: "Työnäytteet" },
+  { href: "/ajatuksia", label: "Ajatuksia" },
   { href: "/cv", label: "CV" },
   { href: "#omat", label: "Projektit" },
   { href: "#yhteys", label: "Yhteys" }
