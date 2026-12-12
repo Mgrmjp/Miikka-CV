@@ -5,6 +5,7 @@ import { quickFacts, profile } from "../data/profile";
 ---
 
 <aside class="quick-facts card" aria-label={quickFacts.label}>
+  <div class="quick-facts__badge">{quickFacts.currently}</div>
   <p class="eyebrow">{quickFacts.label}</p>
   <p class="quick-facts__role">{quickFacts.role}</p>
   <p class="quick-facts__body">{quickFacts.body}</p>
@@ -35,4 +36,5 @@ import { quickFacts, profile } from "../data/profile";
       <ExternalLinkIcon />
     </a>
   </div>
+  <p class="quick-facts__updated">{quickFacts.cvUpdated}</p>
 </aside>

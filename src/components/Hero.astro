@@ -11,12 +11,23 @@ import ProfilePhoto from "./ProfilePhoto.astro";
       <h1>{profile.name}</h1>
       <p class="hero__headline">{hero.headline}</p>
       <p class="hero__lead">{hero.support}</p>
+      <p class="hero__personal">{hero.personalLine}</p>
       <div class="actions hero__actions">
         <a class="btn btn--primary" href="#tyonaytteet">Katso työnäytteet</a>
         <a class="btn btn--secondary" href={profile.cvPath} download>
           {cvSections.downloadPdfShort}
         </a>
+        <div class="hero__cta-links">
+          <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+          <span class="hero__cta-sep">/</span>
+          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
       </div>
+      <ul class="hero__tech-strip" aria-label="Teknologiat">
+        {hero.techStrip.map((tech) => (
+          <li>{tech}</li>
+        ))}
+      </ul>
     </div>
 
     <div class="hero__aside">
@@ -33,7 +44,8 @@ import ProfilePhoto from "./ProfilePhoto.astro";
     {
       credibilityBlocks.map((item) => (
         <li class="credibility-row__item">
-          <p>{item}</p>
+          <span class="credibility-row__label">{item.label}</span>
+          <p>{item.text}</p>
         </li>
       ))
     }

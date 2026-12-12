@@ -41,7 +41,9 @@ export const quickFacts = {
   experienceContext:
     "Tuotantoympäristöt, ylläpito ja jatkokehitys",
   workplace: "Into-Digital",
-  location: profile.location
+  location: profile.location,
+  currently: "Tällä hetkellä: Into-Digital",
+  cvUpdated: "CV päivitetty 2026"
 } as const;
 
 export const cvSections = {
@@ -76,7 +78,10 @@ export const hero = {
   headline:
     "Full stack -kehittäjä WordPressiin, WooCommerceen ja käytännön ongelmanratkaisuun.",
   support:
-    "Rakennan ja ylläpidän verkkopalveluita. Selvitän, miksi liidit eivät tule perille tai miksi maksutiedot eivät täsmää."
+    "Rakennan ja ylläpidän verkkopalveluita. Selvitän, miksi liidit eivät tule perille tai miksi maksutiedot eivät täsmää.",
+  personalLine:
+    "Parhaimmillaan olen silloin, kun sivusto toimii jo, mutta taustalla on jotain mikä pitää saada oikeasti kuntoon.",
+  techStrip: ["WordPress", "WooCommerce", "ACF", "PHP", "JS", "REST API", "Automaatio"]
 } as const;
 
 export const helpSection = {
@@ -101,9 +106,18 @@ export const helpCards = [
 ] as const;
 
 export const credibilityBlocks = [
-  "5+ vuotta liiketoimintakriittistä WordPress-tuotantoa",
-  "Into-Digitalilla ylläpidän mm. World Visionin, Burger Kingin ja Planin sivustoja",
-  "Integraatiot, automaatio ja vianhaku arjen työtä"
+  {
+    label: "Kokemus",
+    text: "5+ vuotta tuotantokriittistä WordPress-kehitystä"
+  },
+  {
+    label: "Ylläpito",
+    text: "WooCommerce, integraatiot ja ylläpito ilman säätöä"
+  },
+  {
+    label: "Integraatiot",
+    text: "Care-työtä, bugien selvitystä ja jatkokehitystä"
+  }
 ] as const;
 
 export const proofStrip = {
