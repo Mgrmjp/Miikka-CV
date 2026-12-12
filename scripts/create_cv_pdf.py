@@ -38,10 +38,10 @@ ACCENT_HEX = "#8b1528"
 ACCENT_LINK_HEX = "#8b1528"
 
 NAME = "Miikka Mäkelä"
-TITLE = "Full stack kehittäjä WordPressin vaikeaan päähän"
+TITLE = "Full stack -kehittäjä WordPressin vaikeaan päähän"
 TAGLINE = "Tuotanto · integraatiot · automaatio · liiketoimintakriittinen WordPress"
 INTRO = (
-    "Full stack WordPress-kehittäjä vaativiin verkkopalveluihin. "
+    "Full stack -kehittäjä, joka on erikoistunut vaativiin WordPress-palveluihin. "
     "Yli viisi vuotta tuotannon WordPress-, WooCommerce- ja integraatiotyötä Into-Digitalin Huolenpidossa."
 )
 LOCATION = "Jyväskylä, Suomi"
