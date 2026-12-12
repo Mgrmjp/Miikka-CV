@@ -272,7 +272,7 @@ export const personalProjectsSection = {
   label: "Projektit",
   title: "Rakennettu työn ulkopuolella",
   intro:
-    "Näissä yhdistyvät oma kiinnostukseni urheiluun, paikalliseen ravintolaan ja fanityökaluihin. Suunnittelu, toteutus ja ylläpito ovat omalla vastuullani, ei asiakastyötä Into-Digitalilla."
+    "Näissä yhdistyvät kiinnostukseni jääkiekkoon ja fanityökaluihin. Vastaan itse suunnittelusta, toteutuksesta ja ylläpidosta. Nämä eivät ole Into-Digitalin asiakasprojekteja."
 } as const;
 
 export const personalProjects = [
@@ -283,14 +283,6 @@ export const personalProjects = [
     description:
       "Suomalaisten NHL-pelaajien seuranta yhdestä paikasta: ottelukohtaiset maalit, syötöt ja pisteet, päivittyvät pelien aikana.",
     tags: ["NHL API", "Live-data", "WordPress"]
-  },
-  {
-    name: "Waves Jyväskylä",
-    url: "https://wavesdemo.koubou.eu/",
-    hostname: "wavesdemo.koubou.eu",
-    description:
-      "Konttiravintola Wavesin kaksikielinen sivusto Jyväskylän satamassa: ruokalista, tapahtumat ja yhteystiedot.",
-    tags: ["Monikielinen", "Ravintola", "WordPress"]
   },
   {
     name: "Lukko kokoonpano",

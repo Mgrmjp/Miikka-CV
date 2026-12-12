@@ -133,11 +133,6 @@ PROJECTS = [
         "NHL-pelaajien live-tilastot virallisista lähteistä.",
     ),
     (
-        "Waves Jyväskylä",
-        "https://wavesdemo.koubou.eu/",
-        "Kaksikielinen ravintolasivusto Jyväskylän satamassa.",
-    ),
-    (
         "Lukko kokoonpano",
         "https://lukkokokoonpano.koubou.eu/",
         "Liiga-fanityökalu kokoonpanoihin ja erikoistilanteisiin.",
