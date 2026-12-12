@@ -1,3 +1,17 @@
+const birthday = { year: 1996, month: 10, day: 6 };
+const finnishDate = new Intl.DateTimeFormat("en-US", {
+  timeZone: "Europe/Helsinki",
+  year: "numeric",
+  month: "numeric",
+  day: "numeric"
+});
+
+export function getAge(date = new Date()) {
+  const [month, day, year] = finnishDate.format(date).split("/").map(Number);
+  const birthdayAhead = month < birthday.month || (month === birthday.month && day < birthday.day);
+  return year - birthday.year - Number(birthdayAhead);
+}
+
 export const profile = {
   name: "Miikka Mäkelä",
   title: "Full stack -kehittäjä WordPressin vaikeaan päähän",
@@ -5,7 +19,6 @@ export const profile = {
     "Tuotanto · integraatiot · automaatio · liiketoimintakriittinen WordPress",
   positioning:
     "Rakennan ja ylläpidän verkkopalveluita, joita yritykset oikeasti käyttävät. Selvitän ongelmia muun muassa integraatioissa, maksutiedoissa ja suorituskyvyssä.",
-  age: 29,
   motto: "Parhaat vuodet edessä",
   location: "Jyväskylä, Suomi",
   coordinates: {
@@ -36,7 +49,6 @@ export const quickFacts = {
   body: "Teen käytännönläheistä kehitystä WordPressin, WooCommercen, integraatioiden ja automaation ympärillä.",
   strength:
     "Vahvuuteni on epäselvien ongelmien purkaminen: mikä hajoaa, miksi se hajoaa ja miten siitä tehdään ylläpidettävämpi.",
-  age: `${profile.age} v`,
   experienceYears: "5+ vuotta",
   experienceContext:
     "Tuotantoympäristöt, ylläpito ja jatkokehitys",
@@ -245,8 +257,9 @@ export const stories = [
 
 export const about = {
   title: "Tämä ei ole vain WordPressiä",
+  intro:
+    "mediatekniikan insinööri ja yli viisi vuotta Into-Digitalin Huolenpidossa. Opin koodaamalla ja dokumentoin sen verran, että seuraavalla tekijällä on helpompaa.",
   paragraphs: [
-    "29-vuotias mediatekniikan insinööri ja yli viisi vuotta Into-Digitalin Huolenpidossa. Opin koodaamalla ja dokumentoin sen verran, että seuraavalla tekijällä on helpompaa.",
     "Liikun koodin, integraatioiden ja liiketoiminnan tarpeiden välillä. Usein roolini on selvittää, mikä on rikki ja miten siitä tehdään ylläpidettävämpi ilman uutta teknistä velkaa.",
     "Seuraan aktiivisesti AI-avusteisen kehityksen trendejä ja kokeilen uusia taitoja, työkaluja ja työnkulkuja käytännössä."
   ]
@@ -386,7 +399,7 @@ export const educationEntries = [
 
 export const cvPage = {
   intro:
-    "29-vuotias full stack -kehittäjä, joka on erikoistunut vaativiin WordPress-palveluihin. Yli viisi vuotta tuotannon WordPress-, WooCommerce- ja integraatiotyötä Into-Digitalin Huolenpidossa."
+    "full stack -kehittäjä, joka on erikoistunut vaativiin WordPress-palveluihin. Yli viisi vuotta tuotannon WordPress-, WooCommerce- ja integraatiotyötä Into-Digitalin Huolenpidossa."
 } as const;
 
 export const rinkPlays = [

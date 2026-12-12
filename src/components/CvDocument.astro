@@ -21,10 +21,11 @@ import {
 } from "../data/profile";
 
 type Props = {
+  age: number;
   printable?: boolean;
 };
 
-const { printable = false } = Astro.props;
+const { age, printable = false } = Astro.props;
 ---
 
 <main id="main" class:list={["page-cv", printable && "page-cv--print"]}>
@@ -36,7 +37,7 @@ const { printable = false } = Astro.props;
         <h1>{profile.name}</h1>
         <p class="cv-hero__title">{profile.title}</p>
         <p class="cv-hero__tagline">{profile.tagline}</p>
-        <p class="cv-hero__intro">{cvPage.intro}</p>
+        <p class="cv-hero__intro">{age}-vuotias {cvPage.intro}</p>
         {
           printable ? (
             <p class="cv-hero__contact-line">
@@ -54,7 +55,7 @@ const { printable = false } = Astro.props;
                 <ExternalLinkIcon />
               </a>
               <span aria-hidden="true"> · </span>
-              {profile.age} v
+              {age} v
               <span aria-hidden="true"> · </span>
               {profile.location}
               <span aria-hidden="true"> · </span>
@@ -246,7 +247,7 @@ const { printable = false } = Astro.props;
             </li>
             <li class="cv-contact__item">
               <span class="cv-contact__key">{cvSections.contactAge}</span>
-              <span class="cv-contact__value">{profile.age} v</span>
+              <span class="cv-contact__value">{age} v</span>
             </li>
             <li class="cv-contact__item">
               <span class="cv-contact__key">{cvSections.contactLocation}</span>

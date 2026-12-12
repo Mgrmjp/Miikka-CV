@@ -1,9 +1,11 @@
 ---
 import CvDocument from "../components/CvDocument.astro";
 import CvPrintLayout from "../layouts/CvPrintLayout.astro";
-import { cvPage, profile } from "../data/profile";
+import { getAge, profile } from "../data/profile";
+
+export const prerender = false;
 ---
 
 <CvPrintLayout title={`${profile.name} | Ansioluettelo`}>
-  <CvDocument printable />
+  <CvDocument age={getAge()} printable />
 </CvPrintLayout>

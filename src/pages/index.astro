@@ -16,6 +16,7 @@ import {
   about,
   contactCta,
   experiences,
+  getAge,
   helpSection,
   interests,
   navPortfolio,
@@ -25,6 +26,8 @@ import {
   profile,
   stories
 } from "../data/profile";
+
+export const prerender = false;
 
 const allArticles = await getCollection("articles");
 const latestArticles = allArticles
@@ -142,6 +145,7 @@ const latestArticles = allArticles
 
       <Section id="mina" label="Tausta" title={about.title}>
         <div class="about-body">
+          <p class="about-short">{getAge()}-vuotias {about.intro}</p>
           {about.paragraphs.map((p) => <p class="about-short">{p}</p>)}
           <ul class="interest-row" aria-label="Kiinnostuksen kohteet">
             {interests.map((item) => <li>{item}</li>)}

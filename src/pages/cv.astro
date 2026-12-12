@@ -2,13 +2,17 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CvDocument from "../components/CvDocument.astro";
 import SiteHeader from "../components/SiteHeader.astro";
-import { cvPage, navCv, profile } from "../data/profile";
+import { cvPage, getAge, navCv, profile } from "../data/profile";
+
+export const prerender = false;
+
+const age = getAge();
 ---
 
-<BaseLayout title={`${profile.name} | Ansioluettelo`} description={cvPage.intro}>
+<BaseLayout title={`${profile.name} | Ansioluettelo`} description={`${age}-vuotias ${cvPage.intro}`}>
   <SiteHeader navItems={navCv} ctaHref={`mailto:${profile.email}`} ctaLabel="Sähköposti" />
 
   <div class="container container--narrow">
-    <CvDocument />
+    <CvDocument age={age} />
   </div>
 </BaseLayout>
