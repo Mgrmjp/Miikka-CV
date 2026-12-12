@@ -1,10 +1,10 @@
 export const profile = {
   name: "Miikka Mäkelä",
-  title: "Full stack kehittäjä WordPressin vaikeaan päähän",
+  title: "Full stack -kehittäjä WordPressin vaikeaan päähän",
   tagline:
     "Tuotanto · integraatiot · automaatio · liiketoimintakriittinen WordPress",
   positioning:
-    "Rakennan ja stabilisoin verkkopalveluita, joita yritykset oikeasti käyttävät: integraatiot, maksut, data, suorituskyky ja ylläpito.",
+    "Rakennan ja ylläpidän verkkopalveluita, joita yritykset oikeasti käyttävät. Selvitän ongelmia muun muassa integraatioissa, maksutiedoissa ja suorituskyvyssä.",
   age: 29,
   motto: "Parhaat vuodet edessä",
   location: "Jyväskylä, Suomi",
@@ -24,10 +24,10 @@ export const profile = {
   avatarAlt: "Miikka Mäkelän profiilikuva",
   metaTitle: "Miikka Mäkelä | Tuotanto, integraatiot ja WordPress",
   metaDescription:
-    "Full stack kehittäjä WordPressin vaikeaan päähän. Integraatiot, maksut, automaatio ja tuotannon ongelmanratkaisu.",
+    "Full stack -kehittäjä WordPressin vaikeaan päähän. Integraatiot, maksujen vianhaku, automaatio ja tuotannon ongelmanratkaisu.",
   portfolioMetaTitle: "Miikka Mäkelä | Tuotanto, integraatiot ja WordPress",
   portfolioMetaDescription:
-    "Full stack kehittäjä WordPressin vaikeaan päähän: integraatiot, maksut, automaatio, suorituskyky ja tuotannon ongelmanratkaisu."
+    "Full stack -kehittäjä WordPressin vaikeaan päähän: integraatiot, maksujen vianhaku, automaatio, suorituskyky ja tuotannon ongelmanratkaisu."
 } as const;
 
 export const quickFacts = {
@@ -78,7 +78,7 @@ export const hero = {
   headline:
     "Full stack -kehittäjä WordPressiin, WooCommerceen ja käytännön ongelmanratkaisuun.",
   support:
-    "Rakennan ja stabiloin verkkopalveluita, joissa myyntipyyntöjen, maksujen ja datan käsittely on luotettavaa.",
+    "Rakennan ja ylläpidän verkkopalveluita. Selvitän, miksi liidit eivät tule perille tai miksi maksutiedot eivät täsmää.",
   personalLine:
     "Parhaimmillaan olen silloin, kun sivusto toimii jo, mutta taustalla on jotain mikä pitää saada oikeasti kuntoon.",
   techStrip: ["WordPress", "WooCommerce", "ACF", "PHP", "JS", "REST API", "Automaatio"]
@@ -97,7 +97,7 @@ export const helpCards = [
   },
   {
     title: "Maksut & liidit",
-    body: "Stripen, lomakkeiden ja viennin data täsmää ilman käsin tarkistelua."
+    body: "Selvitän ongelmia käytössä olevissa maksuintegraatioissa ja lomakkeissa, esimerkiksi kun Stripen maksutiedot eivät vastaa vientiraportin tietoja."
   },
   {
     title: "Ylläpito & suorituskyky",
@@ -153,7 +153,7 @@ export const technicalSkillGroups = [
     items: [
       "REST ja SOAP",
       "CRM ja PIM",
-      "Stripe ja maksut",
+      "Maksuintegraatioiden vianhaku (Stripe)",
       "Gravity Forms",
       "WP All Import / Export"
     ]
@@ -222,11 +222,11 @@ export const stories = [
   {
     title: "Maksu oli onnistunut, mutta vienti ei aina tiennyt sitä",
     mess:
-      "Stripe, Gravity Forms ja WP All Export eivät aina kertoneet samaa totuutta ennen kuin raportti ajettiin.",
+      "Stripen, Gravity Formsin ja WP All Exportin maksutiedot eivät aina täsmänneet.",
     work:
-      "Selvitin webhook-, merkintä- ja vientiketjun ja rakensin tarkistuslogiikkaa WP-CLI:n kautta.",
+      "Jäljitin maksutiedon kulkua Stripen webhookeista Gravity Formsin merkintöihin ja vientiin. Lisäsin WP-CLI-tarkistuksia olemassa olevaan työnkulkuun.",
     outcome:
-      "Maksudata täsmää Stripen, lomakkeiden ja viennin välillä ilman manuaalista tarkistusta.",
+      "Tarkistukset helpottivat ristiriitojen löytämistä maksutiedoista.",
     tags: ["Stripe", "Gravity Forms", "WP-CLI", "WP All Export"]
   },
   {
@@ -286,7 +286,7 @@ export const personalProjectsSection = {
   label: "Projektit",
   title: "Rakennettu työn ulkopuolella",
   intro:
-    "Näissä yhdistyvät oma kiinnostukseni urheiluun, paikalliseen ravintolaan ja fanityökaluihin. Suunnittelu, toteutus ja ylläpito ovat omalla vastuullani, ei asiakastyötä Into-Digitalilla."
+    "Näissä yhdistyvät kiinnostukseni jääkiekkoon ja fanityökaluihin. Vastaan itse suunnittelusta, toteutuksesta ja ylläpidosta. Nämä eivät ole Into-Digitalin asiakasprojekteja."
 } as const;
 
 export const personalProjects = [
@@ -295,16 +295,8 @@ export const personalProjects = [
     url: "https://suomalaisetnhlssa.fi/",
     hostname: "suomalaisetnhlssa.fi",
     description:
-      "Suomalaisten NHL-pelaajien seuranta yhdestä paikasta: ottelukohtaiset maalit, syötöt ja pisteet, päivittyvät pelien aikana.",
+      "Suomalaisten NHL-pelaajien seuranta yhdestä paikasta: ottelukohtaiset maalit, syötöt ja pisteet päivittyvät pelien aikana.",
     tags: ["NHL API", "Live-data", "WordPress"]
-  },
-  {
-    name: "Waves Jyväskylä",
-    url: "https://wavesdemo.koubou.eu/",
-    hostname: "wavesdemo.koubou.eu",
-    description:
-      "Konttiravintola Wavesin kaksikielinen sivusto Jyväskylän satamassa: ruokalista, tapahtumat ja yhteystiedot.",
-    tags: ["Monikielinen", "Ravintola", "WordPress"]
   },
   {
     name: "Lukko kokoonpano",
@@ -347,10 +339,10 @@ export const cvCaseStudies = [
   {
     title: "Maksu oli onnistunut, mutta vienti ei aina tiennyt sitä",
     problem:
-      "Stripe, Gravity Forms ja WP All Export eivät aina kertoneet samaa totuutta ennen kuin raportti ajettiin.",
+      "Stripen, Gravity Formsin ja WP All Exportin maksutiedot eivät aina täsmänneet.",
     work:
-      "Selvitin webhook-, merkintä- ja vientiketjun. Rakensin tarkistus- ja korjauslogiikkaa WP-CLI:n kautta.",
-    result: "Maksudata täsmää Stripen, lomakkeiden ja viennin välillä ilman manuaalista tarkistusta. Tiimi luottaa raportteihin ja tilitykset eivät enää vaadi selvittelyä.",
+      "Jäljitin maksutiedon kulkua Stripen webhookeista Gravity Formsin merkintöihin ja vientiin. Lisäsin WP-CLI-tarkistuksia olemassa olevaan työnkulkuun.",
+    result: "Tarkistukset helpottivat maksutietojen vertailua ja ristiriitojen löytämistä Stripen, lomakkeiden ja viennin välillä.",
     tags: ["Stripe", "Gravity Forms", "WP-CLI", "WP All Export"]
   },
   {
@@ -391,7 +383,7 @@ export const educationEntries = [
 
 export const cvPage = {
   intro:
-    "29-vuotias full stack WordPress-kehittäjä vaativiin verkkopalveluihin. Yli viisi vuotta tuotannon WordPress-, WooCommerce- ja integraatiotyötä Into-Digitalin Huolenpidossa."
+    "29-vuotias full stack -kehittäjä, joka on erikoistunut vaativiin WordPress-palveluihin. Yli viisi vuotta tuotannon WordPress-, WooCommerce- ja integraatiotyötä Into-Digitalin Huolenpidossa."
 } as const;
 
 export const rinkPlays = [

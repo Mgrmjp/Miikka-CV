@@ -11,7 +11,7 @@ PageSpeed-pisteiden nostaminen sataan näyttää hyvältä raportissa, mutta se 
 
 Siksi en yleensä pidä 100/100-tulosta järkevänä tavoitteena. Parempi kysymys on: mitä sivustolla halutaan parantaa?
 
-## Yksi luku ei kerro käyttökokemusta
+## Yksi luku ei kuvaa käyttökokemusta
 
 PageSpeed antaa hyödyllistä teknistä palautetta, mutta se ei näe kaikkea samalla tavalla kuin oikea käyttäjä.
 

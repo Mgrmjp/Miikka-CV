@@ -100,7 +100,7 @@ wsl --install Ubuntu-24.04 --name DDEV
 wsl -l -v
 ```
 
-`DDEV` on vain distron nimi. Se voisi olla muukin, mutta nimi kertoo heti mihin sitä käytetään.
+`DDEV` on vain distron nimi. Se voisi olla muukin, mutta nimi kertoo heti, mihin sitä käytetään.
 
 Avaa sen jälkeen DDEV-niminen Ubuntu Windows Terminalista tai Start-menusta.
 
@@ -244,9 +244,9 @@ Ei täydellinen persoonallisuuskorjaus, mutta hyvä alku.
 
 AI-työkalut ovat web-kehityksen aloittajalle hyödyllisiä.
 
-Codexin voi ottaa käyttöön ChatGPT-tilillä tai API-avaimella. Käytännössä idea on tämä: saat projektin sisään työkalun, jolta voi kysyä apua, pyytää muutoksia, etsiä bugeja, selittää koodia ja tehdä pieniä rajattuja tehtäviä nopeammin.
+Codexin voi ottaa käyttöön ChatGPT-tilillä tai API-avaimella. Käytännössä idea on tämä: saat projektin sisään työkalun, jolta voit pyytää apua muutoksiin, bugien etsimiseen, koodin selittämiseen ja pienten tehtävien tekemiseen.
 
-Eli kyllä: käytä Codexia sopivan ChatGPT-paketin kautta tai API-avaimella, riippuen siitä miten haluat käyttää ja maksaa työkalusta.
+Eli kyllä: käytä Codexia sopivan ChatGPT-paketin kautta tai API-avaimella sen mukaan, miten haluat käyttää työkalua ja maksaa siitä.
 
 Ei siksi, että AI tekisi sinusta automaattisesti kehittäjän.
 
@@ -255,7 +255,7 @@ Vaan siksi, että aloittaminen on mukavampaa, kun vieressä on työkalu, jolta v
 Hyvä tapa käyttää Codexia:
 
 ```text
-Selitä mitä tämä tiedosto tekee.
+Selitä, mitä tämä tiedosto tekee.
 ```
 
 ```text
@@ -267,7 +267,7 @@ Tee tästä funktiosta selkeämpi ilman että käytös muuttuu.
 ```
 
 ```text
-Lisää tähän virheenkäsittely ja kerro mitä muutit.
+Lisää tähän virheenkäsittely ja kerro, mitä muutit.
 ```
 
 ```text
@@ -431,7 +431,7 @@ Tee WordPressiin yksinkertainen hero-komponentti, jossa on otsikko, ingressi, ka
 
 Tässä kohtaa AI muuttuu taikakoneesta työkaluksi.
 
-Se ei päätä puolestasi, mikä on hyvää. Sinun pitää katsoa lopputulosta ja sanoa, mikä on tylsää, mikä on turhaa ja mikä ei sovi siihen mitä ollaan tekemässä.
+Se ei päätä puolestasi, mikä on hyvää. Sinun pitää katsoa lopputulosta ja sanoa, mikä on tylsää, mikä on turhaa ja mikä ei sovi siihen, mitä ollaan tekemässä.
 
 Jos et ohjaa AI:ta, saat internetin keskiarvon.
 
@@ -443,7 +443,7 @@ Terminaalin ulkonäöllä ei periaatteessa ole väliä.
 
 Käytännössä vietät siellä kuitenkin niin paljon aikaa, että siitä kannattaa tehdä siedettävä.
 
-Jos prompt näyttää samalta harmaalta mössöltä joka kansiossa, et näe nopeasti missä projektissa olet, mikä Git-branch on käytössä tai epäonnistuiko edellinen komento.
+Jos prompt näyttää samalta harmaalta mössöltä joka kansiossa, et näe nopeasti, missä projektissa olet, mikä Git-branch on käytössä tai epäonnistuiko edellinen komento.
 
 Tähän hyvä ratkaisu on Starship.
 
@@ -467,7 +467,7 @@ Käynnistä shell uudelleen:
 exec zsh
 ```
 
-Jos ikonit näyttävät rikkinäisiltä neliöiltä, asenna Nerd Font ja valitse se Windows Terminalissa, iTermissä tai siinä terminaalissa mitä käytät.
+Jos ikonit näyttävät rikkinäisiltä neliöiltä, asenna Nerd Font ja valitse se Windows Terminalissa, iTermissä tai siinä terminaalissa, jota käytät.
 
 Luo Starship-config:
 
@@ -501,7 +501,7 @@ symbol = "php: "
 
 Tämä ei tee sinusta parempaa kehittäjää.
 
-Mutta ainakin näet missä olet ennen kuin ajat väärän komennon väärässä kansiossa.
+Mutta ainakin näet, missä olet, ennen kuin ajat väärän komennon väärässä kansiossa.
 
 Se on jo jotain.
 
@@ -615,7 +615,7 @@ Hyvä. Siitä oppii.
 
 ## Hostaa sivusto vaikka Hetznerissä
 
-Kun haluat oppia miten sivusto toimii oikeassa maailmassa, ota pieni VPS vaikka Hetzneriltä.
+Kun haluat oppia, miten sivusto toimii oikeassa maailmassa, ota pieni VPS vaikka Hetzneriltä.
 
 Sinun ei tarvitse rakentaa täydellistä pilviarkkitehtuuria. Alussa riittää pieni palvelin, SSH-yhteys, domain, HTTPS ja yksi sivusto.
 
@@ -726,11 +726,11 @@ Kun tämä toimii, voit lisätä vaikeustasoa.
 
 ## Mitä kannattaa opetella ensin?
 
-Jos aloitat webdevaamista nyt, opettele nämä:
+Jos olet vasta aloittamassa webdevaamista, opettele nämä:
 
 - HTML, jotta ymmärrät sivun rakenteen.
-- CSS, jotta ymmärrät miksi kaikki näyttää oudolta ja miksi `z-index: 999999` ei ole elämänhallintakeino.
-- JavaScript, jotta ymmärrät mitä selaimessa tapahtuu.
+- CSS, jotta ymmärrät, miksi kaikki näyttää oudolta ja miksi `z-index: 999999` ei ole elämänhallintakeino.
+- JavaScript, jotta ymmärrät, mitä selaimessa tapahtuu.
 - PHP tai Node, jotta ymmärrät server-puolen perusteet.
 - Git, jotta et elä vaarallisesti.
 - Terminaali, jotta et pelkää omaa työkalupakkiasi.
@@ -738,7 +738,7 @@ Jos aloitat webdevaamista nyt, opettele nämä:
 - DDEV, jotta local dev ei ole kaaos.
 - Codex, jotta saat apua nopeammin.
 - Starship ja `.zshrc`, jotta setup tuntuu omalta.
-- Hosting, jotta ymmärrät miten sivusto toimii oikeassa maailmassa.
+- Hosting, jotta ymmärrät, miten sivusto toimii oikeassa maailmassa.
 
 Tämän jälkeen voit opetella Reactia, WordPressiä, Laravelia, Next.js:ää, testejä, CI/CD:tä, integraatioita ja kaikkea muuta, millä yksinkertaisista asioista saadaan kuulostamaan kalliimmilta.
 

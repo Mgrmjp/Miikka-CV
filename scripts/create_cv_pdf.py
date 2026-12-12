@@ -38,10 +38,10 @@ ACCENT_HEX = "#8b1528"
 ACCENT_LINK_HEX = "#8b1528"
 
 NAME = "Miikka Mäkelä"
-TITLE = "Full stack kehittäjä WordPressin vaikeaan päähän"
+TITLE = "Full stack -kehittäjä WordPressin vaikeaan päähän"
 TAGLINE = "Tuotanto · integraatiot · automaatio · liiketoimintakriittinen WordPress"
 INTRO = (
-    "Full stack WordPress-kehittäjä vaativiin verkkopalveluihin. "
+    "Full stack -kehittäjä, joka on erikoistunut vaativiin WordPress-palveluihin. "
     "Yli viisi vuotta tuotannon WordPress-, WooCommerce- ja integraatiotyötä Into-Digitalin Huolenpidossa."
 )
 LOCATION = "Jyväskylä, Suomi"
@@ -96,9 +96,9 @@ CLIENTS = [
 CASES = [
     {
         "title": "Maksu oli onnistunut, mutta vienti ei aina tiennyt sitä",
-        "problem": "Stripe, Gravity Forms ja WP All Export eivät aina kertoneet samaa totuutta ennen kuin raportti ajettiin.",
-        "work": "Selvitin webhook-, merkintä- ja vientiketjun. Rakensin tarkistus- ja korjauslogiikkaa WP-CLI:n kautta.",
-        "result": "Luotettavampi maksudata ja auditoitava polku ilman arvailua.",
+        "problem": "Stripen, Gravity Formsin ja WP All Exportin maksutiedot eivät aina täsmänneet.",
+        "work": "Jäljitin maksutiedon kulkua Stripen webhookeista Gravity Formsin merkintöihin ja vientiin. Lisäsin WP-CLI-tarkistuksia olemassa olevaan työnkulkuun.",
+        "result": "Tarkistukset helpottivat maksutietojen vertailua ja ristiriitojen löytämistä Stripen, lomakkeiden ja viennin välillä.",
         "tags": ["Stripe", "Gravity Forms", "WP-CLI", "WP All Export"],
     },
     {
@@ -119,7 +119,7 @@ CASES = [
 
 SKILL_GROUPS = [
     ("Alustat", "WordPress · WooCommerce · Multisite · ACF · Gutenberg · WPML"),
-    ("Integraatiot", "REST ja SOAP · CRM ja PIM · Stripe · Gravity Forms · WP All Import / Export"),
+    ("Integraatiot", "REST ja SOAP · CRM ja PIM · Maksuintegraatioiden vianhaku (Stripe) · Gravity Forms · WP All Import / Export"),
     ("Automaatio", "WP-CLI · Cron · Export/import · Lando · Docker · CI/CD"),
     ("Laatu", "Suorituskyky · LiteSpeed · Redis · GA4 · GTM · Consent Mode · tuotantodebuggaus"),
     ("Työkalut", "Git · Playwright"),
@@ -131,11 +131,6 @@ PROJECTS = [
         "Suomalaiset NHL:ssä",
         "https://suomalaisetnhlssa.fi/",
         "NHL-pelaajien live-tilastot virallisista lähteistä.",
-    ),
-    (
-        "Waves Jyväskylä",
-        "https://wavesdemo.koubou.eu/",
-        "Kaksikielinen ravintolasivusto Jyväskylän satamassa.",
     ),
     (
         "Lukko kokoonpano",
