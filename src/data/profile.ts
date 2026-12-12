@@ -185,9 +185,11 @@ export const technicalSkillGroups = [
   {
     label: "AI-työnkulut",
     items: [
-      "AI-avusteinen kehitys",
-      "Claude Code ja Cursor",
-      "GitHub Copilot ja MCP-työnkulut",
+      "Uusien AI-taitojen ja -työnkulkujen aktiivinen seuranta ja kokeilu",
+      "Pi, Claude Code, Codex ja Hermes Agent",
+      "Antigravity, Cursor ja Zed",
+      "GitHub Copilot Chat ja GitHub CLI",
+      "MCP-työnkulut",
       "Ollama ja paikalliset LLM:t"
     ]
   }
@@ -245,7 +247,8 @@ export const about = {
   title: "Tämä ei ole vain WordPressiä",
   paragraphs: [
     "29-vuotias mediatekniikan insinööri ja yli viisi vuotta Into-Digitalin Huolenpidossa. Opin koodaamalla ja dokumentoin sen verran, että seuraavalla tekijällä on helpompaa.",
-    "Liikun koodin, integraatioiden ja liiketoiminnan tarpeiden välillä. Usein roolini on selvittää, mikä on rikki ja miten siitä tehdään ylläpidettävämpi ilman uutta teknistä velkaa."
+    "Liikun koodin, integraatioiden ja liiketoiminnan tarpeiden välillä. Usein roolini on selvittää, mikä on rikki ja miten siitä tehdään ylläpidettävämpi ilman uutta teknistä velkaa.",
+    "Seuraan aktiivisesti AI-avusteisen kehityksen trendejä ja kokeilen uusia taitoja, työkaluja ja työnkulkuja käytännössä."
   ]
 } as const;
 

@@ -561,6 +561,22 @@ html.progressive-images .progressive-image.is-loaded .progressive-image__placeho
   height: clamp(8.5rem, 22vw, 11.5rem);
 }
 
+@media screen and (prefers-reduced-motion: no-preference) {
+  .profile-photo:not(.hero__photo) {
+    animation: profile-photo-sway 2.1s ease-in-out -1.05s infinite alternate;
+  }
+}
+
+@keyframes profile-photo-sway {
+  from {
+    transform: rotate(-2.5deg);
+  }
+
+  to {
+    transform: rotate(2.5deg);
+  }
+}
+
 .hero {
   position: relative;
   padding-block: clamp(2.5rem, 5vw, 5rem) clamp(2rem, 4vw, 3.5rem);
@@ -821,6 +837,14 @@ html.progressive-images .progressive-image.is-loaded .progressive-image__placeho
   height: clamp(8.75rem, 23vw, 12rem);
   padding: 4px;
   border-radius: var(--radius-full);
+  background: var(--accent-deep);
+  animation: hero-photo-float 10s ease-in-out infinite;
+}
+
+.hero__photo-frame::before {
+  content: '';
+  position: absolute;
+  inset: -60%;
   background: linear-gradient(
     135deg,
     var(--accent-deep) 0%,
@@ -828,9 +852,8 @@ html.progressive-images .progressive-image.is-loaded .progressive-image__placeho
     #d4a0a8 58%,
     var(--accent-deep) 100%
   );
-  background-size: 220% 220%;
-  animation: hero-photo-ring 10s ease-in-out infinite;
-  will-change: transform, background-position;
+  animation: hero-photo-ring 5s ease-in-out infinite alternate;
+  pointer-events: none;
 }
 
 .hero__photo-frame::after {
@@ -846,15 +869,14 @@ html.progressive-images .progressive-image.is-loaded .progressive-image__placeho
     rgb(255 255 255 / 18%) 52%,
     transparent 62%
   );
-  background-size: 200% 100%;
-  background-position: 200% 0;
-  animation: hero-shine 12s ease-in-out infinite;
-  animation-delay: 4s;
+  transform: translateX(-100%);
+  animation: hero-shine 12s ease-in-out 4s infinite;
   pointer-events: none;
   z-index: 1;
 }
 
 .hero__photo-frame .hero__photo {
+  z-index: 0;
   width: 100%;
   height: 100%;
   border: 3px solid var(--color-surface);
@@ -862,9 +884,7 @@ html.progressive-images .progressive-image.is-loaded .progressive-image__placeho
   box-shadow:
     0 4px 16px rgb(110 31 46 / 16%),
     0 12px 32px rgb(0 0 0 / 12%);
-  transition:
-    transform 0.35s var(--ease-out),
-    box-shadow 0.35s var(--ease-out);
+  transition: transform 0.35s var(--ease-out);
 }
 
 .hero__photo-frame:hover .hero__photo {
@@ -877,25 +897,27 @@ html.progressive-images .progressive-image.is-loaded .progressive-image__placeho
 @keyframes hero-shine {
   0%,
   28% {
-    background-position: 200% 0;
+    transform: translateX(-100%);
   }
-  35% {
-    background-position: -200% 0;
-  }
+
+  35%,
   100% {
-    background-position: -200% 0;
+    transform: translateX(100%);
   }
 }
 
 @keyframes hero-photo-ring {
-  0%,
-  100% {
-    background-position: 0% 50%;
-    transform: translateY(0);
+  from {
+    transform: translateX(27%);
   }
 
+  to {
+    transform: translateX(-27%);
+  }
+}
+
+@keyframes hero-photo-float {
   50% {
-    background-position: 100% 50%;
     transform: translateY(-5px);
   }
 }
@@ -905,14 +927,14 @@ html.progressive-images .progressive-image.is-loaded .progressive-image__placeho
     scroll-behavior: auto;
   }
 
-  .hero__photo-frame {
+  .hero__photo-frame,
+  .hero__photo-frame::before,
+  .hero__photo-frame::after {
     animation: none;
-    background-position: 50% 50%;
   }
 
   .hero__photo-frame::after {
-    animation: none;
-    background: none;
+    display: none;
   }
 
   .hero__photo-frame .hero__photo,
