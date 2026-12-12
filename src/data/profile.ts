@@ -4,7 +4,7 @@ export const profile = {
   tagline:
     "Tuotanto · integraatiot · automaatio · liiketoimintakriittinen WordPress",
   positioning:
-    "Rakennan ja stabilisoin verkkopalveluita, joita yritykset oikeasti käyttävät: integraatiot, maksut, data, suorituskyky ja ylläpito.",
+    "Rakennan ja ylläpidän verkkopalveluita, joita yritykset oikeasti käyttävät. Selvitän ongelmia muun muassa integraatioissa, maksutiedoissa ja suorituskyvyssä.",
   age: 29,
   motto: "Parhaat vuodet edessä",
   location: "Jyväskylä, Suomi",
@@ -24,10 +24,10 @@ export const profile = {
   avatarAlt: "Miikka Mäkelän profiilikuva",
   metaTitle: "Miikka Mäkelä | Tuotanto, integraatiot ja WordPress",
   metaDescription:
-    "Full stack -kehittäjä WordPressin vaikeaan päähän. Integraatiot, maksut, automaatio ja tuotannon ongelmanratkaisu.",
+    "Full stack -kehittäjä WordPressin vaikeaan päähän. Integraatiot, maksujen vianhaku, automaatio ja tuotannon ongelmanratkaisu.",
   portfolioMetaTitle: "Miikka Mäkelä | Tuotanto, integraatiot ja WordPress",
   portfolioMetaDescription:
-    "Full stack -kehittäjä WordPressin vaikeaan päähän: integraatiot, maksut, automaatio, suorituskyky ja tuotannon ongelmanratkaisu."
+    "Full stack -kehittäjä WordPressin vaikeaan päähän: integraatiot, maksujen vianhaku, automaatio, suorituskyky ja tuotannon ongelmanratkaisu."
 } as const;
 
 export const quickFacts = {
@@ -76,7 +76,7 @@ export const hero = {
   headline:
     "Full stack -kehittäjä WordPressiin, WooCommerceen ja käytännön ongelmanratkaisuun.",
   support:
-    "Rakennan ja stabiloin verkkopalveluita, joissa liidit, maksut ja data eivät saa kadota."
+    "Rakennan ja ylläpidän verkkopalveluita. Selvitän, miksi liidit eivät tule perille tai miksi maksutiedot eivät täsmää."
 } as const;
 
 export const helpSection = {
@@ -92,7 +92,7 @@ export const helpCards = [
   },
   {
     title: "Maksut & liidit",
-    body: "Stripen, lomakkeiden ja viennin data täsmää ilman käsin tarkistelua."
+    body: "Selvitän ongelmia käytössä olevissa maksuintegraatioissa ja lomakkeissa, esimerkiksi kun Stripen maksutiedot eivät vastaa vientiraportin tietoja."
   },
   {
     title: "Ylläpito & suorituskyky",
@@ -103,7 +103,7 @@ export const helpCards = [
 export const credibilityBlocks = [
   "5+ vuotta liiketoimintakriittistä WordPress-tuotantoa",
   "Into-Digitalilla ylläpidän mm. World Visionin, Burger Kingin ja Planin sivustoja",
-  "Integraatiot, maksut ja data arjen työtä"
+  "Integraatiot, automaatio ja vianhaku arjen työtä"
 ] as const;
 
 export const proofStrip = {
@@ -139,7 +139,7 @@ export const technicalSkillGroups = [
     items: [
       "REST ja SOAP",
       "CRM ja PIM",
-      "Stripe ja maksut",
+      "Maksuintegraatioiden vianhaku (Stripe)",
       "Gravity Forms",
       "WP All Import / Export"
     ]
@@ -208,11 +208,11 @@ export const stories = [
   {
     title: "Maksu oli onnistunut, mutta vienti ei aina tiennyt sitä",
     mess:
-      "Stripe, Gravity Forms ja WP All Export eivät aina kertoneet samaa totuutta ennen kuin raportti ajettiin.",
+      "Stripen, Gravity Formsin ja WP All Exportin maksutiedot eivät aina täsmänneet.",
     work:
-      "Selvitin webhook-, merkintä- ja vientiketjun ja rakensin tarkistuslogiikkaa WP-CLI:n kautta.",
+      "Jäljitin maksutiedon kulkua Stripen webhookeista Gravity Formsin merkintöihin ja vientiin. Lisäsin WP-CLI-tarkistuksia olemassa olevaan työnkulkuun.",
     outcome:
-      "Maksudata täsmää Stripen, lomakkeiden ja viennin välillä ilman manuaalista tarkistusta.",
+      "Tarkistukset helpottivat ristiriitojen löytämistä maksutiedoista.",
     tags: ["Stripe", "Gravity Forms", "WP-CLI", "WP All Export"]
   },
   {
@@ -325,10 +325,10 @@ export const cvCaseStudies = [
   {
     title: "Maksu oli onnistunut, mutta vienti ei aina tiennyt sitä",
     problem:
-      "Stripe, Gravity Forms ja WP All Export eivät aina kertoneet samaa totuutta ennen kuin raportti ajettiin.",
+      "Stripen, Gravity Formsin ja WP All Exportin maksutiedot eivät aina täsmänneet.",
     work:
-      "Selvitin webhook-, merkintä- ja vientiketjun. Rakensin tarkistus- ja korjauslogiikkaa WP-CLI:n kautta.",
-    result: "Maksudata täsmää Stripen, lomakkeiden ja viennin välillä ilman manuaalista tarkistusta. Tiimi luottaa raportteihin ja tilitykset eivät enää vaadi selvittelyä.",
+      "Jäljitin maksutiedon kulkua Stripen webhookeista Gravity Formsin merkintöihin ja vientiin. Lisäsin WP-CLI-tarkistuksia olemassa olevaan työnkulkuun.",
+    result: "Tarkistukset helpottivat maksutietojen vertailua ja ristiriitojen löytämistä Stripen, lomakkeiden ja viennin välillä.",
     tags: ["Stripe", "Gravity Forms", "WP-CLI", "WP All Export"]
   },
   {
