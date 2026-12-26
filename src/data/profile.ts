@@ -193,7 +193,8 @@ export const technicalSkillGroups = [
       "Action Scheduler",
       "Lando ja Docker",
       "CI/CD ja Playwright",
-      "Codex, Pi ja MCP",
+      "Codex ja OpenCode",
+      "Pi ja MCP-työkalut",
       "Kokemusta myös Claude Codesta"
     ]
   }
@@ -245,7 +246,7 @@ export const about = {
     "mediatekniikan insinööri Jyväskylästä. Opin koodaamalla ja dokumentoin sen verran, että seuraavalla tekijällä on helpompaa.",
   paragraphs: [
     "Kun asiakas kertoo, että tilaus puuttuu, aloitan yhdestä tilausnumerosta. Seuraan sen kulkua lokeista ja tietokannasta, kunnes tiedän, missä vaiheessa tieto jäi matkalle. Sitten kerron asiakkaalle, mitä löysin ja kuka voi korjata asian.",
-    "Käytän Codexia ja MCP-työkaluja lähdekoodin tutkimiseen, vianhakuun ja dokumentointiin. Olen käyttänyt myös Claude Codea. Rajaan agenttien käyttöoikeudet tehtävän mukaan ja tarkistan muutokset itse."
+    "Käytän Codexia ja OpenCodea sekä MCP-työkaluja lähdekoodin tutkimiseen, vianhakuun ja dokumentointiin. Olen käyttänyt myös Claude Codea. Tarkistan muutokset ennen julkaisua."
   ]
 } as const;
 
