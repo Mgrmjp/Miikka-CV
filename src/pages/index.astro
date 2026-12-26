@@ -233,5 +233,23 @@ const latestArticles = allArticles
     document.querySelectorAll(".page-portfolio .section:not(.section--cases)").forEach((section) => {
       dividers.observe(section);
     });
+
+    const portrait = document.querySelector<HTMLElement>(".hero__photo-frame");
+    if (portrait) {
+      const glitch = () => {
+        window.setTimeout(() => {
+          if (document.hidden || !document.documentElement.classList.contains("motion-on")) {
+            glitch();
+            return;
+          }
+          portrait.classList.add("is-glitching");
+          window.setTimeout(() => {
+            portrait.classList.remove("is-glitching");
+            glitch();
+          }, 650);
+        }, 5000 + Math.random() * 10000);
+      };
+      glitch();
+    }
   </script>
 </BaseLayout>

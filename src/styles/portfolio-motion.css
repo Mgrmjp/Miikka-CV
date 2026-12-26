@@ -106,7 +106,7 @@ html.motion-on {
     --delay: 850ms;
   }
 
-  .hero__photo-frame:hover .hero__photo::after {
+  .hero__photo-frame:is(:hover, .is-glitching) .hero__photo::after {
     animation: var(--entry), glitch-replay 650ms steps(1) both;
   }
 
