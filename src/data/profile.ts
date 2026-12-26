@@ -14,11 +14,11 @@ export function getAge(date = new Date()) {
 
 export const profile = {
   name: "Miikka Mäkelä",
-  title: "Full stack -kehittäjä WordPressin vaikeaan päähän",
+  title: "Full stack -kehittäjä | WordPress, WooCommerce ja integraatiot",
   tagline:
-    "Tuotanto · integraatiot · automaatio · liiketoimintakriittinen WordPress",
+    "Kansainvälinen verkkokauppa · tuotantoympäristöt · tekninen konsultointi",
   positioning:
-    "Rakennan ja ylläpidän verkkopalveluita, joita yritykset oikeasti käyttävät. Selvitän ongelmia muun muassa integraatioissa, maksutiedoissa ja suorituskyvyssä.",
+    "Kehitän verkkokauppoja ja niiden integraatioita. Kun tilaus ei päädy varastolle, jäljitän sen kulun verkkokaupasta taustajärjestelmiin asti.",
   motto: "Parhaat vuodet edessä",
   location: "Jyväskylä, Suomi",
   coordinates: {
@@ -37,16 +37,16 @@ export const profile = {
   avatarAlt: "Miikka Mäkelän profiilikuva",
   metaTitle: "Miikka Mäkelä | Tuotanto, integraatiot ja WordPress",
   metaDescription:
-    "Full stack -kehittäjä WordPressin vaikeaan päähän. Integraatiot, maksujen vianhaku, automaatio ja tuotannon ongelmanratkaisu.",
+    "Full stack -kehittäjä Jyväskylästä. WordPress, WooCommerce, järjestelmäintegraatiot ja tuotantoympäristöjen ylläpito.",
   portfolioMetaTitle: "Miikka Mäkelä | Tuotanto, integraatiot ja WordPress",
   portfolioMetaDescription:
-    "Full stack -kehittäjä WordPressin vaikeaan päähän: integraatiot, maksujen vianhaku, automaatio, suorituskyky ja tuotannon ongelmanratkaisu."
+    "Kehitän monikielisiä WooCommerce-verkkokauppoja ja integraatioita. Tutustu työnäytteisiin tuotetietojen siirrosta, palvelinten ylläpidosta ja maksujen vianhausta."
 } as const;
 
 export const quickFacts = {
   label: "Lyhyesti",
   role: "Full stack web developer",
-  body: "Teen käytännönläheistä kehitystä WordPressin, WooCommercen, integraatioiden ja automaation ympärillä.",
+  body: "Työskentelen suomeksi ja englanniksi asiakkaiden, kehittäjien ja integraatiokumppaneiden kanssa.",
   strength:
     "Vahvuuteni on epäselvien ongelmien purkaminen: mikä hajoaa, miksi se hajoaa ja miten siitä tehdään ylläpidettävämpi.",
   experienceYears: "5+ vuotta",
@@ -59,7 +59,6 @@ export const quickFacts = {
 } as const;
 
 export const cvSections = {
-  eyebrow: "Ansioluettelo",
   experience: "Kokemus",
   clients: "Asiakastyötä",
   clientsNote: "Teen asiakastyötä Into-Digitalin Huolenpidossa.",
@@ -86,49 +85,44 @@ export const cvSections = {
 } as const;
 
 export const hero = {
-  eyebrow: "Full stack · WordPress · WooCommerce",
   headline:
-    "Full stack -kehittäjä WordPressiin, WooCommerceen ja käytännön ongelmanratkaisuun.",
-  support:
-    "Rakennan ja ylläpidän verkkopalveluita. Selvitän, miksi liidit eivät tule perille tai miksi maksutiedot eivät täsmää.",
-  personalLine:
-    "Parhaimmillaan olen silloin, kun sivusto toimii jo, mutta taustalla on jotain mikä pitää saada oikeasti kuntoon.",
-  techStrip: ["WordPress", "WooCommerce", "ACF", "PHP", "JS", "REST API", "Automaatio"]
+    "Full stack -kehittäjä WordPressin vaikeaan päähän.",
+  support: profile.positioning,
+  techStrip: ["WordPress", "WooCommerce", "PHP", "JavaScript", "SQL", "REST API", "Linux"]
 } as const;
 
 export const helpSection = {
-  label: "Tässä autan",
   title: "Kun WordPress ei ole enää vain sivusto",
-  intro: "Työni on yleensä jotain muuta kuin sivuston tekeminen."
+  intro: "Asiakas näkee yhden verkkokaupan. Taustalla tuotetiedoista, maksuista ja toimituksista huolehtii monta järjestelmää."
 } as const;
 
 export const helpCards = [
   {
-    title: "Integraatiot & data",
-    body: "Tuotteet, hinnat, saldot ja tilaukset kulkemaan verkkokaupan ja taustajärjestelmän välillä."
+    title: "Verkkokauppa ja integraatiot",
+    body: "Rakennan monikielisiin WooCommerce-kauppoihin tuotetietojen tuonteja ja selvitän, miksi hinta tai varastosaldo poikkeaa eri kieliversioissa."
   },
   {
-    title: "Maksut & liidit",
-    body: "Selvitän ongelmia käytössä olevissa maksuintegraatioissa ja lomakkeissa, esimerkiksi kun Stripen maksutiedot eivät vastaa vientiraportin tietoja."
+    title: "Tekninen konsultointi",
+    body: "Selvitän asiakkaan kanssa, mitä muutoksella halutaan saada aikaan. Vertailen vaihtoehtojen kustannuksia ja sovin kumppaneiden kanssa työnjaosta."
   },
   {
-    title: "Ylläpito & suorituskyky",
-    body: "Tuotanto kestää käytön, julkaisut menevät putkeen ja ongelmat saa kiinni nopeasti."
+    title: "Palvelimet ja ylläpito",
+    body: "Siirrän palveluita uuteen ympäristöön, määritän välimuistit ja ajastukset sekä tarkistan julkaisun jälkeen, että palvelu toimii tuotannossa."
   }
 ] as const;
 
 export const credibilityBlocks = [
   {
     label: "Kokemus",
-    text: "5+ vuotta tuotantokriittistä WordPress-kehitystä"
-  },
-  {
-    label: "Ylläpito",
-    text: "WooCommerce, integraatiot ja ylläpito ilman säätöä"
+    text: "Yli 5 vuotta WordPress-kehitystä Into-Digitalin Huolenpidossa"
   },
   {
     label: "Integraatiot",
-    text: "Care-työtä, bugien selvitystä ja jatkokehitystä"
+    text: "WooCommerce sekä ERP-, PIM- ja varastojärjestelmät"
+  },
+  {
+    label: "Tuotanto",
+    text: "Linux-palvelimet, tietokannat ja DNS-muutokset"
   }
 ] as const;
 
@@ -151,117 +145,107 @@ export const proofPoints = [
 ] as const;
 
 export const technicalCore = {
-  label: "Osaaminen arvoittain",
-  intro: "WordPress on väline. Alla on se, mitä oikeasti teen päivittäin."
+  label: "Tekninen osaaminen",
+  intro: "Kirjoitan PHP:tä ja JavaScriptiä, tutkin tietokantoja ja automatisoin toistuvia ylläpitotöitä."
 } as const;
 
 export const technicalSkillGroups = [
   {
-    label: "Alustat",
-    items: ["WordPress", "WooCommerce", "Multisite", "ACF", "Gutenberg", "WPML"]
+    label: "Ohjelmistokehitys",
+    items: ["PHP, JavaScript ja SQL", "HTML ja CSS/SCSS", "Bash ja Git", "Rajapinnat ja taustaprosessit"]
+  },
+  {
+    label: "WordPress ja verkkokauppa",
+    items: ["Omat teemat ja lisäosat", "WooCommerce ja Multisite", "Gutenberg ja ACF", "Polylang ja WPML"]
   },
   {
     label: "Integraatiot",
     items: [
-      "REST ja SOAP",
-      "CRM ja PIM",
-      "Maksuintegraatioiden vianhaku (Stripe)",
-      "Gravity Forms",
-      "WP All Import / Export"
+      "REST, SOAP ja webhookit",
+      "ERP, PIM, WMS ja CRM",
+      "Tuotteet, saldot ja tilaukset",
+      "Stripe ja Gravity Forms"
     ]
   },
   {
-    label: "Automaatio",
+    label: "Palvelimet ja tuotanto",
     items: [
-      "WP-CLI",
-      "Cron ja ajastukset",
-      "Export/import-prosessit",
+      "Linux, SSH ja rsync",
+      "Apache, LiteSpeed ja Redis",
+      "MariaDB ja MySQL",
+      "Cloudflare, DNS ja TLS",
+      "Palvelinsiirrot ja lokit"
+    ]
+  },
+  {
+    label: "Laatu ja toimintavarmuus",
+    items: [
+      "Välimuistit, palomuurit ja käyttöoikeudet",
+      "Saavutettavuus ja näppäimistökäyttö (WCAG 2.2 AA)",
+      "GA4, GTM ja Matomo",
+      "Suostumusten hallinta ja Consent Mode"
+    ]
+  },
+  {
+    label: "Automaatio ja työkalut",
+    items: [
+      "WP-CLI ja cron",
+      "Action Scheduler",
       "Lando ja Docker",
-      "CI/CD"
-    ]
-  },
-  {
-    label: "Laatu",
-    items: [
-      "Suorituskyky ja välimuistit",
-      "LiteSpeed ja Redis",
-      "Analytiikka ja Consent Mode",
-      "Tuotantodebuggaus",
-      "Sähköpostin toimitus (SPF, DKIM, DMARC)"
-    ]
-  },
-  {
-    label: "Työkalut",
-    items: ["Git", "Playwright", "GA4 ja GTM"]
-  },
-  {
-    label: "AI-työnkulut",
-    items: [
-      "Uusien AI-taitojen ja -työnkulkujen aktiivinen seuranta ja kokeilu",
-      "Pi, Claude Code, Codex ja Hermes Agent",
-      "Antigravity, Cursor ja Zed",
-      "GitHub Copilot Chat ja GitHub CLI",
-      "MCP-työnkulut",
-      "Ollama ja paikalliset LLM:t"
+      "CI/CD ja Playwright",
+      "Codex, Pi ja MCP",
+      "Kokemusta myös Claude Codesta"
     ]
   }
 ] as const;
 
 export const portfolio = {
   proofSection: {
-    label: "Keissejä oikeasta elämästä",
-    title: "Tuotannon ongelmia, ei vain komponentteja",
+    title: "Kolme esimerkkiä asiakastyöstä",
     intro:
-      "Kolme esimerkkiä siitä, mitä rikki meni, mitä tein ja miksi sillä oli merkitystä liiketoiminnalle."
+      "Miten tuote säilyttää osoitteensa, miksi kuvien lataus katkeaa kuun vaihtuessa ja mihin tieto maksusta katoaa?"
   },
   experienceSection: {
-    label: "Kokemus",
-    title: "Kun sivusto muuttuu järjestelmäksi",
+    title: "Työkokemus",
     intro:
-      "Pitkäaikainen ylläpito, integraatiot ja tuotantodebuggaus asiakkaiden kriittisissä WordPress-ympäristöissä."
+      "Aloitin graafisesta suunnittelusta. Nykyään työni ulottuu käyttöliittymistä palvelinten ylläpitoon."
   }
 } as const;
 
-export const stories = [
+export const cvCaseStudies = [
   {
-    title: "Paikallinen kehitys hidasti työtä ja rikkoi rytmin",
-    mess:
-      "Projektin käynnistys ja deploy nojasivat muistiin ja käsin tehtyihin askeliin. Sama virhe toistui stagingissa.",
-    work:
-      "Yhtenäistin Lando- ja WP-CLI-työnkulut dry runeilla ja selkeällä polulla Local → Staging → Tuotanto.",
-    outcome:
-      "Uudet jäsenet pääsevät nopeammin tuotantoon ja deployjen riski pieneni.",
-    tags: ["Lando", "WP-CLI", "Docker", "Bitbucket Pipelines"]
+    title: "Tuotetiedon lähde vaihtuu, osoitteiden pitää säilyä",
+    problem: "Tuotetietojärjestelmän vaihdossa tuotteiden tunnisteiden ja verkko-osoitteiden piti säilyä kaikissa kieliversioissa.",
+    work: "Kehitin tuontia, joka päivittää muuttuneet tuotteet ja vertaa öisin koko tuotevalikoimaa lähdejärjestelmän tietoihin.",
+    result: "Tunnistin puuttuvia ja ristiriitaisia tuotetietoja, jotka piti korjata lähdejärjestelmässä.",
+    tags: ["PHP", "WordPress Multisite", "PIM"]
+  },
+  {
+    title: "Miksi kuvien lataus epäonnistui aina kuun vaihtuessa?",
+    problem: "Kuvia ei pystynyt lisäämään WordPressin mediakirjastoon kuukauden alussa.",
+    work: "Jäljitin vian ajastettuun tehtävään, joka ajettiin väärän Linux-käyttäjän tunnuksella. Vaihdoin suorittavan käyttäjän ja lisäsin lokituksen.",
+    result: "Kuvien lataus alkoi taas toimia. Seuraavat ajot pystyi tarkistamaan lokista.",
+    tags: ["Linux", "Cron", "WordPress"]
   },
   {
     title: "Maksu oli onnistunut, mutta vienti ei aina tiennyt sitä",
-    mess:
+    problem:
       "Stripen, Gravity Formsin ja WP All Exportin maksutiedot eivät aina täsmänneet.",
     work:
       "Jäljitin maksutiedon kulkua Stripen webhookeista Gravity Formsin merkintöihin ja vientiin. Lisäsin WP-CLI-tarkistuksia olemassa olevaan työnkulkuun.",
-    outcome:
-      "Tarkistukset helpottivat ristiriitojen löytämistä maksutiedoista.",
+    result:
+      "Tarkistuksilla pystyin vertaamaan maksun tilaa eri järjestelmissä ja tunnistamaan ristiriitaiset merkinnät.",
     tags: ["Stripe", "Gravity Forms", "WP-CLI", "WP All Export"]
-  },
-  {
-    title: "Varasto katosi vain tiettyyn aikaan",
-    mess:
-      "Tuotteet hävisivät kieliversioista importin jälkeen vain tietyllä kellonajalla, ei satunnaisesti.",
-    work:
-      "Jäljitin PIM-, kategoria- ja tag-ristiriidat sekä aikavyöhykelogiikan importissa.",
-    outcome:
-      "Tuotteet pysyvät myynnissä kaikilla kielillä eikä varasto enää katoa importin jälkeen.",
-    tags: ["WooCommerce", "WP All Import", "WPML", "PIM"]
   }
 ] as const;
 
 export const about = {
-  title: "Tämä ei ole vain WordPressiä",
+  title: "Miten teen töitä",
   intro:
-    "mediatekniikan insinööri ja yli viisi vuotta Into-Digitalin Huolenpidossa. Opin koodaamalla ja dokumentoin sen verran, että seuraavalla tekijällä on helpompaa.",
+    "mediatekniikan insinööri Jyväskylästä. Opin koodaamalla ja dokumentoin sen verran, että seuraavalla tekijällä on helpompaa.",
   paragraphs: [
-    "Liikun koodin, integraatioiden ja liiketoiminnan tarpeiden välillä. Usein roolini on selvittää, mikä on rikki ja miten siitä tehdään ylläpidettävämpi ilman uutta teknistä velkaa.",
-    "Seuraan aktiivisesti AI-avusteisen kehityksen trendejä ja kokeilen uusia taitoja, työkaluja ja työnkulkuja käytännössä."
+    "Kun asiakas kertoo, että tilaus puuttuu, aloitan yhdestä tilausnumerosta. Seuraan sen kulkua lokeista ja tietokannasta, kunnes tiedän, missä vaiheessa tieto jäi matkalle. Sitten kerron asiakkaalle, mitä löysin ja kuka voi korjata asian.",
+    "Käytän Codexia ja MCP-työkaluja lähdekoodin tutkimiseen, vianhakuun ja dokumentointiin. Olen käyttänyt myös Claude Codea. Rajaan agenttien käyttöoikeudet tehtävän mukaan ja tarkistan muutokset itse."
   ]
 } as const;
 
@@ -280,9 +264,10 @@ export const experiences = [
     period: "helmi 2021 –",
     location: "Jyväskylä",
     bullets: [
-      "Rakennan ja ylläpidän tuotannon WordPress- ja WooCommerce-palveluita ACF:n, WP-CLI:n ja API-integraatioiden kanssa.",
-      "Parannan luotettavuutta staging-käytännöillä, debuggausrutiineilla ja automaatioskripteillä.",
-      "Työskentelen mm. World Vision Suomen, Burger King Suomen ja Plan Suomen parissa."
+      "Kehitän WordPress-teemoja ja lisäosia sekä ylläpidän kansainvälisiä WooCommerce-verkkokauppoja.",
+      "Toteutan tuotetietojen tuonteja ja selvitän tilausten ja varastosaldojen siirtymistä verkkokaupan, toiminnanohjauksen ja varastonhallinnan välillä.",
+      "Siirrän palveluita, tutkin tuotantovikoja ja automatisoin tarkistuksia WP-CLI:llä ja Bashilla. Testaan korjaukset ennen julkaisua ja varmistan niiden toiminnan tuotannossa.",
+      "Arvioin työmäärät, kustannukset ja tekniset riskit. Sovin asiakkaiden ja integraatiokumppaneiden kanssa toteutuksesta ja vastuunjaosta."
     ]
   },
   {
@@ -292,14 +277,12 @@ export const experiences = [
     period: "syys 2019 – touko 2020",
     location: "Jyväskylä",
     bullets: [
-      "Aloitin graafisesta suunnittelusta, siirryin 3D-mallinnukseen ja edelleen JavaScript-tehtäviin (Vue, React).",
-      "Askel kohti full stack -työtä ja visuaalista silmää WordPress-projekteissa."
+      "Tein graafista suunnittelua ja 3D-mallinnusta sekä kehitin käyttöliittymiä JavaScriptillä (Vue ja React)."
     ]
   }
 ] as const;
 
 export const personalProjectsSection = {
-  label: "Projektit",
   title: "Rakennettu työn ulkopuolella",
   intro:
     "Näissä yhdistyvät kiinnostukseni jääkiekkoon ja fanityökaluihin. Vastaan itse suunnittelusta, toteutuksesta ja ylläpidosta. Nämä eivät ole Into-Digitalin asiakasprojekteja."
@@ -326,22 +309,34 @@ export const personalProjects = [
 
 export const featuredClients = [
   {
+    name: "Kansainvälinen verkkokauppa",
+    summary: "Jäljitin, miksi ajastettu tuotetuonti piilotti tuotteita osasta kieliversioita. Korjasin näkyvyyslogiikkaa niin, että tuotteet pysyivät myynnissä tuonnin jälkeen."
+  },
+  {
+    name: "Järjestön palvelinsiirto",
+    summary: "Osallistuin WordPress-palvelun siirtoon uuteen ympäristöön. Määritin PHP- ja tietokanta-asetuksia, Redis-välimuistia ja ajastuksia sekä tein DNS-muutoksia Cloudflaressa."
+  },
+  {
+    name: "Festivaalin analytiikka",
+    summary: "Selvitin Matomo-seurannan toimintaa ja suunnittelin, miten suostumusten hallinnan vaihto vaikuttaisi seurantaan ja ulkopuolisiin mediasisältöihin."
+  },
+  {
     name: "World Vision Suomi",
     url: "https://www.worldvision.fi/",
     summary:
-      "Verkkopalvelun ylläpito ja jatkuva kehitys Huolenpidossa: saavutettavuus, turvallisuus ja toimintavarmuus lahjoitusten, liidien ja viestinnän kriittisessä risteyksessä."
+      "Ylläpidän lahjoituspalvelua ja kehitän sivuston saavutettavuutta, tietoturvaa ja sisällönhallintaa."
   },
   {
     name: "Burger King Suomi",
     url: "https://www.burgerking.fi/",
     summary:
-      "Verkkosivuston jatkuva ylläpito ja kehitys: tuotteet, ravintolat, aukioloajat ja kampanjat, data, analytiikka ja suorituskyky WordPressillä."
+      "Ylläpidän tuote- ja ravintolatietoja sekä kehitän sivuston analytiikkaa ja suorituskykyä."
   },
   {
     name: "Plan Suomi",
     url: "https://www.plan.fi/",
     summary:
-      "Päivittäinen ylläpito ja jatkokehitys: tietosisältö, digitaalinen varainhankinta ja luotettava toiminta WordPress-alustalla."
+      "Ylläpidän ja kehitän digitaalisen varainhankinnan ja viestinnän WordPress-palvelua."
   }
 ] as const;
 
@@ -349,36 +344,6 @@ export const languages = [
   { name: "Suomi", level: "Äidinkieli" },
   { name: "Englanti", level: "Ammattitaitoinen työkieli" },
   { name: "Ruotsi", level: "Perustaso, työn alla" }
-] as const;
-
-export const cvCaseStudies = [
-  {
-    title: "Maksu oli onnistunut, mutta vienti ei aina tiennyt sitä",
-    problem:
-      "Stripen, Gravity Formsin ja WP All Exportin maksutiedot eivät aina täsmänneet.",
-    work:
-      "Jäljitin maksutiedon kulkua Stripen webhookeista Gravity Formsin merkintöihin ja vientiin. Lisäsin WP-CLI-tarkistuksia olemassa olevaan työnkulkuun.",
-    result: "Tarkistukset helpottivat maksutietojen vertailua ja ristiriitojen löytämistä Stripen, lomakkeiden ja viennin välillä.",
-    tags: ["Stripe", "Gravity Forms", "WP-CLI", "WP All Export"]
-  },
-  {
-    title: "Paikallinen kehitys hidasti työtä ja rikkoi rytmin",
-    problem:
-      "Projektin käynnistys ja deploy nojasivat muistiin. Sama virhe toistui Stagingissa.",
-    work:
-      "Yhtenäistin Lando- ja WP-CLI-työnkulut dry runeilla ja polulla Local → Staging → Tuotanto.",
-    result: "Tiimi saa uudet jäsenet nopeammin tuotantoon. Deployjen riski pieneni ja tuotanto-ongelmiin käytetty aika väheni.",
-    tags: ["Lando", "WP-CLI", "Docker", "Bitbucket Pipelines"]
-  },
-  {
-    title: "Varasto katosi vain tiettyyn aikaan",
-    problem:
-      "Tuotteet hävisivät kieliversioista importin jälkeen tietyllä kellonajalla.",
-    work:
-      "Jäljitin PIM-, kategoria- ja tag-ristiriidat sekä aikavyöhykelogiikan. Säädin näkyvyyden importin ympärille.",
-    result: "Tuotteet pysyvät myynnissä kaikilla kielillä. Importti ei enää piilota varastoa, jolloin tukipyyntöjä tulee vähemmän ja myynti kasvaa.",
-    tags: ["WooCommerce", "WP All Import", "WPML", "PIM"]
-  }
 ] as const;
 
 export const educationEntries = [
@@ -399,7 +364,7 @@ export const educationEntries = [
 
 export const cvPage = {
   intro:
-    "full stack -kehittäjä, joka on erikoistunut vaativiin WordPress-palveluihin. Yli viisi vuotta tuotannon WordPress-, WooCommerce- ja integraatiotyötä Into-Digitalin Huolenpidossa."
+    "Olen kehittänyt ja ylläpitänyt WordPress-palveluita yli viisi vuotta. Rakennan integraatioita ja jäljitän tuotantovikoja sovelluskoodista, palvelimilta ja taustajärjestelmistä."
 } as const;
 
 export const rinkPlays = [

@@ -33,11 +33,10 @@ const { age, printable = false } = Astro.props;
     <div class="cv-hero__layout">
       <ProfilePhoto size="md" class="cv-hero__photo" />
       <div class="cv-hero__content">
-        <p class="eyebrow">{cvSections.eyebrow}</p>
         <h1>{profile.name}</h1>
         <p class="cv-hero__title">{profile.title}</p>
         <p class="cv-hero__tagline">{profile.tagline}</p>
-        <p class="cv-hero__intro">{age}-vuotias {cvPage.intro}</p>
+        <p class="cv-hero__intro">{cvPage.intro}</p>
         {
           printable ? (
             <p class="cv-hero__contact-line">
@@ -55,11 +54,9 @@ const { age, printable = false } = Astro.props;
                 <ExternalLinkIcon />
               </a>
               <span aria-hidden="true"> · </span>
-              {age} v
+              <a href="https://miikkama.work/">miikkama.work</a>
               <span aria-hidden="true"> · </span>
               {profile.location}
-              <span aria-hidden="true"> · </span>
-              <Coordinates />
             </p>
           ) : (
             <div class="actions cv-print-hide">
@@ -105,14 +102,58 @@ const { age, printable = false } = Astro.props;
     </div>
   </section>
 
+  <section class="cv-block" aria-labelledby="cv-skills">
+    <h2 id="cv-skills" class="cv-block__title">{cvSections.skills}</h2>
+    <div class="cv-skills">
+      <SkillGroups groups={technicalSkillGroups} />
+    </div>
+  </section>
+
+  <section class="cv-block" aria-labelledby="cv-cases">
+    <h2 id="cv-cases" class="cv-block__title">{cvSections.cases}</h2>
+    <div class="cv-cases">
+      {
+        cvCaseStudies.map((study, index) => (
+          <article class="cv-case card">
+            <div class="cv-case__head">
+              <span class="cv-case__index">Case {String(index + 1).padStart(2, "0")}</span>
+              <ul class="tag-row" aria-label={cvSections.tech}>
+                {study.tags.map((tag) => <li>{tag}</li>)}
+              </ul>
+            </div>
+            <h3>{study.title}</h3>
+            {printable ? (
+              <p>{study.work} {study.result}</p>
+            ) : (
+              <dl class="cv-case__details">
+                <div>
+                  <dt>{cvSections.problem}</dt>
+                  <dd>{study.problem}</dd>
+                </div>
+                <div>
+                  <dt>{cvSections.work}</dt>
+                  <dd>{study.work}</dd>
+                </div>
+                <div>
+                  <dt>{cvSections.result}</dt>
+                  <dd>{study.result}</dd>
+                </div>
+              </dl>
+            )}
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
   <section class="cv-block" aria-labelledby="cv-clients">
     <h2 id="cv-clients" class="cv-block__title">{cvSections.clients}</h2>
     <p class="cv-block__note">{cvSections.clientsNote}</p>
     <div class="cv-clients">
       {
-        featuredClients.map((client) => (
+        featuredClients.filter((client) => !printable || "url" in client).map((client) => (
           <article class="cv-client card">
-            <CompanyLink name={client.name} url={client.url} />
+            {"url" in client ? <CompanyLink name={client.name} url={client.url} /> : <h3>{client.name}</h3>}
             <p>{client.summary}</p>
           </article>
         ))
@@ -152,46 +193,6 @@ const { age, printable = false } = Astro.props;
         ))
       }
     </ul>
-  </section>
-
-  <section class="cv-block" aria-labelledby="cv-skills">
-    <h2 id="cv-skills" class="cv-block__title">{cvSections.skills}</h2>
-    <div class="cv-skills">
-      <SkillGroups groups={technicalSkillGroups} />
-    </div>
-  </section>
-
-  <section class="cv-block" aria-labelledby="cv-cases">
-    <h2 id="cv-cases" class="cv-block__title">{cvSections.cases}</h2>
-    <div class="cv-cases">
-      {
-        cvCaseStudies.map((study, index) => (
-          <article class="cv-case card">
-            <div class="cv-case__head">
-              <span class="cv-case__index">Case {String(index + 1).padStart(2, "0")}</span>
-              <ul class="tag-row" aria-label={cvSections.tech}>
-                {study.tags.map((tag) => <li>{tag}</li>)}
-              </ul>
-            </div>
-            <h3>{study.title}</h3>
-            <dl class="cv-case__details">
-              <div>
-                <dt>{cvSections.problem}</dt>
-                <dd>{study.problem}</dd>
-              </div>
-              <div>
-                <dt>{cvSections.work}</dt>
-                <dd>{study.work}</dd>
-              </div>
-              <div>
-                <dt>{cvSections.result}</dt>
-                <dd>{study.result}</dd>
-              </div>
-            </dl>
-          </article>
-        ))
-      }
-    </div>
   </section>
 
   <section class="cv-block" aria-labelledby="cv-education">

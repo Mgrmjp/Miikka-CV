@@ -9,7 +9,7 @@ export const prerender = false;
 const age = getAge();
 ---
 
-<BaseLayout title={`${profile.name} | Ansioluettelo`} description={`${age}-vuotias ${cvPage.intro}`}>
+<BaseLayout title={`${profile.name} | Ansioluettelo`} description={cvPage.intro}>
   <SiteHeader navItems={navCv} ctaHref={`mailto:${profile.email}`} ctaLabel="Sähköposti" />
 
   <div class="container container--narrow">
