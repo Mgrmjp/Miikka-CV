@@ -1,4 +1,5 @@
 import { chromium } from "playwright";
+import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -22,6 +23,12 @@ for (const vp of viewports) {
   await page.goto(baseUrl, { waitUntil: "networkidle" });
   await page.waitForTimeout(400);
 
+  if (await page.locator(".page-portfolio").count()) {
+    assert.match(await page.locator(".hero__lead").textContent(), /\u00ad/);
+    const protectedText = await page.locator("main a, main code, main pre").allTextContents();
+    assert.doesNotMatch(protectedText.join(""), /\u00ad/);
+  }
+
   await page.screenshot({
     path: join(outDir, `${vp.name}-full.png`),
     fullPage: true
@@ -32,6 +39,15 @@ for (const vp of viewports) {
     fullPage: false
   });
 }
+
+const motion = page.getByRole("switch", { name: "Animaatiot" });
+await page.emulateMedia({ reducedMotion: "no-preference" });
+await motion.check();
+await motion.press("Space");
+await page.reload();
+await motion.waitFor();
+assert.equal(await motion.isChecked(), false);
+assert.equal(await page.evaluate(() => document.getAnimations().filter(a => a instanceof CSSAnimation).length), 0);
 
 await browser.close();
 console.log("Screenshots saved to .qa-screenshots/");

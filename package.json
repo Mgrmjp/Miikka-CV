@@ -16,7 +16,8 @@
     "@astrojs/sitemap": "^3.7.3",
     "@fontsource-variable/newsreader": "^5.2.10",
     "@fontsource-variable/space-grotesk": "^5.2.10",
-    "astro": "^6.3.7"
+    "astro": "^6.3.7",
+    "hyphen": "^1.14.1"
   },
   "devDependencies": {
     "playwright": "^1.51.0",

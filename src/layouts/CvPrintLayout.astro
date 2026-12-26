@@ -22,5 +22,8 @@ const { title = `${profile.name} | Ansioluettelo (PDF)` } = Astro.props;
     <div class="cv-print-sheet">
       <slot />
     </div>
+    <script>
+      import "../scripts/hyphenate.js";
+    </script>
   </body>
 </html>

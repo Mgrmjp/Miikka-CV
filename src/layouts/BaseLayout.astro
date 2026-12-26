@@ -49,6 +49,13 @@ const personSchema = {
     <meta name="description" content={description} />
     <meta name="theme-color" content="#fafafa" />
     <title>{title}</title>
+    <script is:inline>
+      document.documentElement.classList.add("fonts-loading");
+      document.addEventListener("DOMContentLoaded", async () => {
+        await document.fonts.ready;
+        document.documentElement.classList.remove("fonts-loading");
+      });
+    </script>
 
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -76,6 +83,7 @@ const personSchema = {
     <slot />
     <CvPreviewModal />
     <script>
+      import "../scripts/hyphenate.js";
       import "../scripts/progressive-images.ts";
     </script>
   </body>
