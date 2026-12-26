@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import "../styles/portfolio-motion.css";
 import FooterViz from "../components/FooterViz.astro";
 import Hero from "../components/Hero.astro";
 import HelpCards from "../components/HelpCards.astro";
@@ -18,13 +19,12 @@ import {
   experiences,
   getAge,
   helpSection,
-  interests,
   navPortfolio,
   personalProjects,
   personalProjectsSection,
   portfolio,
   profile,
-  stories
+  cvCaseStudies
 } from "../data/profile";
 
 export const prerender = false;
@@ -40,7 +40,7 @@ const latestArticles = allArticles
   title={profile.portfolioMetaTitle}
   description={profile.portfolioMetaDescription}
 >
-  <SiteHeader navItems={navPortfolio} ctaVariant="secondary" />
+  <SiteHeader navItems={navPortfolio} ctaVariant="secondary" showName={false} />
 
   <main id="main" class="page-portfolio">
     <div class="container">
@@ -50,7 +50,6 @@ const latestArticles = allArticles
     <div class="container">
       <section class="help-section" id="apua" aria-labelledby="apua-title">
         <header class="help-section__head">
-          <p class="eyebrow">{helpSection.label}</p>
           <h2 id="apua-title">{helpSection.title}</h2>
           <p class="help-section__intro">{helpSection.intro}</p>
         </header>
@@ -62,20 +61,19 @@ const latestArticles = allArticles
       <div class="container">
         <Section
           id="tyonaytteet"
-          label={portfolio.proofSection.label}
           title={portfolio.proofSection.title}
           intro={portfolio.proofSection.intro}
           variant="cases"
         >
           <div class="story-grid">
             {
-              stories.map((story, i) => (
+              cvCaseStudies.map((story, i) => (
                 <StoryArticle
                   index={`0${i + 1}`}
                   title={story.title}
-                  mess={story.mess}
+                  mess={story.problem}
                   work={story.work}
-                  outcome={story.outcome}
+                  outcome={story.result}
                   tags={story.tags}
                 />
               ))
@@ -92,7 +90,6 @@ const latestArticles = allArticles
     <div class="container">
       <Section
         id="kokemus"
-        label={portfolio.experienceSection.label}
         title={portfolio.experienceSection.title}
         intro={portfolio.experienceSection.intro}
       >
@@ -124,7 +121,6 @@ const latestArticles = allArticles
 
       <Section
         id="omat"
-        label={personalProjectsSection.label}
         title={personalProjectsSection.title}
         intro={personalProjectsSection.intro}
       >
@@ -143,13 +139,10 @@ const latestArticles = allArticles
         </div>
       </Section>
 
-      <Section id="mina" label="Tausta" title={about.title}>
+      <Section id="mina" title={about.title}>
         <div class="about-body">
-          <p class="about-short">{getAge()}-vuotias {about.intro}</p>
+          <p class="about-short">Olen {getAge()}-vuotias {about.intro}</p>
           {about.paragraphs.map((p) => <p class="about-short">{p}</p>)}
-          <ul class="interest-row" aria-label="Kiinnostuksen kohteet">
-            {interests.map((item) => <li>{item}</li>)}
-          </ul>
           <p class="about-short about-short--link">
             <a href="/cv">Ansioluettelo</a>: kokemus, asiakastyö, koulutus ja kielet.
           </p>
@@ -158,9 +151,9 @@ const latestArticles = allArticles
     </div>
 
     {latestArticles.length > 0 && (
-      <div class="teaser-band" id="ajatuksia">
+      <div class="teaser-band">
         <div class="container">
-          <Section label="Ajatuksia" title="Pohdintaa WordPressista, suorituskyvystä ja käytännön ongelmanratkaisusta" intro="Kirjoitan ylös asioita, joita opin tuotantoympäristöissä.">
+            <Section id="ajatuksia" title="Pohdintaa WordPressista, suorituskyvystä ja käytännön ongelmanratkaisusta" intro="Kirjoitan ylös asioita, joita opin tuotantoympäristöissä.">
             <div class="teaser-grid">
               {latestArticles.map((a) => (
                 <ArticleCard
@@ -182,7 +175,6 @@ const latestArticles = allArticles
     <div class="contact-band" id="yhteys">
       <div class="container">
         <header class="contact-band__head">
-          <p class="eyebrow">Yhteys</p>
           <h2>{contactCta.title}</h2>
           <p class="contact-band__sub">{contactCta.support}</p>
         </header>
@@ -217,4 +209,29 @@ const latestArticles = allArticles
   </main>
 
   <FooterViz />
+  <script>
+    const borders = new ResizeObserver((entries) => {
+      for (const { target, borderBoxSize: [size] } of entries) {
+        if (!(target instanceof HTMLElement)) continue;
+        const corner = -Math.atan2(size.inlineSize, size.blockSize);
+        target.style.setProperty("--border-start", `${corner}rad`);
+      }
+    });
+
+    document.querySelectorAll(".page-portfolio :is(.quick-facts, .help-card, .story-card, .skill-group, .project-card)").forEach((card) => {
+      borders.observe(card, { box: "border-box" });
+    });
+
+    const dividers = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("divider-visible");
+        dividers.unobserve(entry.target);
+      }
+    }, { rootMargin: "0px 0px -10% 0px" });
+
+    document.querySelectorAll(".page-portfolio .section:not(.section--cases)").forEach((section) => {
+      dividers.observe(section);
+    });
+  </script>
 </BaseLayout>

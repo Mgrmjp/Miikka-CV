@@ -6,6 +6,7 @@ interface Props {
 }
 
 const { class: className, turnstileSiteKey = "0x4AAAAAAA0xEXAMPLE" } = Astro.props;
+const submitLabel = "Lähetä";
 const hasTurnstile = Boolean(turnstileSiteKey) && turnstileSiteKey !== "0x4AAAAAAA0xEXAMPLE";
 ---
 
@@ -58,8 +59,8 @@ const hasTurnstile = Boolean(turnstileSiteKey) && turnstileSiteKey !== "0x4AAAAA
   </div>
 
   <div class="contact-form__actions">
-    <button class="btn btn--primary contact-form__submit" type="submit">
-      Lähetä
+    <button class="btn btn--primary contact-form__submit" type="submit" data-glitch={submitLabel}>
+      {submitLabel}
     </button>
     <p class="contact-form__status" aria-live="polite" hidden></p>
   </div>
@@ -88,6 +89,7 @@ const hasTurnstile = Boolean(turnstileSiteKey) && turnstileSiteKey !== "0x4AAAAA
     const submitBtn = form.querySelector<HTMLButtonElement>(".contact-form__submit");
     const status = form.querySelector<HTMLElement>(".contact-form__status");
     if (!submitBtn || !status) return;
+    const idleLabel = submitBtn.textContent;
 
     const hasTurnstile = form.dataset.hasTurnstile === "true";
     const turnstileDiv = form.querySelector<HTMLElement>(".cf-turnstile");
@@ -182,7 +184,7 @@ const hasTurnstile = Boolean(turnstileSiteKey) && turnstileSiteKey !== "0x4AAAAA
         if (widgetId && (window as any).turnstile) (window as any).turnstile.reset(widgetId);
       } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = "Lähetä";
+        submitBtn.textContent = idleLabel;
       }
     });
   })();

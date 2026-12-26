@@ -45,10 +45,11 @@ const dateFmt = new Intl.DateTimeFormat("fi", {
   <main id="main">
     <article class="article">
       <header class="article__head">
-        <p class="eyebrow article__eyebrow">{dateFmt.format(pubDate)}</p>
         <h1 class="article__title">{title}</h1>
         <p class="article__ingress">{description}</p>
         <p class="article__meta">
+          <time datetime={pubDate.toISOString().slice(0, 10)}>{dateFmt.format(pubDate)}</time>
+          <span class="article__meta-sep">·</span>
           <span>{readingMinutes} min lukuaika</span>
           {updatedDate && (
             <span class="article__meta-sep">·</span>

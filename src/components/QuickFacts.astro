@@ -1,40 +1,11 @@
 ---
-import ExternalLinkIcon from "./ExternalLinkIcon.astro";
-import NewWindowHint from "./NewWindowHint.astro";
-import { quickFacts, profile } from "../data/profile";
+import { quickFacts } from "../data/profile";
 ---
 
 <aside class="quick-facts card" aria-label={quickFacts.label}>
   <div class="quick-facts__badge">{quickFacts.currently}</div>
-  <p class="eyebrow">{quickFacts.label}</p>
   <p class="quick-facts__role">{quickFacts.role}</p>
   <p class="quick-facts__body">{quickFacts.body}</p>
-
-  <hr class="profile-facts__sep" />
-
   <p class="quick-facts__location">{quickFacts.location}</p>
-
-  <div class="quick-facts__links">
-    <a
-      class="quick-facts__link link-external"
-      href={profile.linkedin}
-      rel="noopener noreferrer"
-      target="_blank"
-    >
-      LinkedIn
-      <NewWindowHint />
-      <ExternalLinkIcon />
-    </a>
-    <a
-      class="quick-facts__link link-external"
-      href={profile.github}
-      rel="noopener noreferrer"
-      target="_blank"
-    >
-      GitHub
-      <NewWindowHint />
-      <ExternalLinkIcon />
-    </a>
-  </div>
   <p class="quick-facts__updated">{quickFacts.cvUpdated}</p>
 </aside>

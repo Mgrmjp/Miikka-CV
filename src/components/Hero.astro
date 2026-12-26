@@ -2,26 +2,21 @@
 import { credibilityBlocks, cvSections, hero, profile } from "../data/profile";
 import QuickFacts from "./QuickFacts.astro";
 import ProfilePhoto from "./ProfilePhoto.astro";
+
+const workLabel = "Katso työnäytteet";
 ---
 
 <header class="hero">
   <div class="hero__layout">
     <div class="hero__content">
-      <p class="eyebrow">{hero.eyebrow}</p>
       <h1>{profile.name}</h1>
       <p class="hero__headline">{hero.headline}</p>
       <p class="hero__lead">{hero.support}</p>
-      <p class="hero__personal">{hero.personalLine}</p>
       <div class="actions hero__actions">
-        <a class="btn btn--primary" href="#tyonaytteet">Katso työnäytteet</a>
-        <a class="btn btn--secondary" href={profile.cvPath} download>
+          <a class="btn btn--primary" href="#tyonaytteet" data-glitch={workLabel}>{workLabel}</a>
+          <a class="btn btn--secondary" href={profile.cvPath} download>
           {cvSections.downloadPdfShort}
         </a>
-        <div class="hero__cta-links">
-          <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-          <span class="hero__cta-sep">/</span>
-          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        </div>
       </div>
       <ul class="hero__tech-strip" aria-label="Teknologiat">
         {hero.techStrip.map((tech) => (
@@ -32,7 +27,7 @@ import ProfilePhoto from "./ProfilePhoto.astro";
 
     <div class="hero__aside">
       <div class="hero__aside-stack">
-        <div class="hero__photo-frame">
+        <div class="hero__photo-frame" style={{ "--portrait": `url("${profile.avatarWebp}")` }}>
           <ProfilePhoto size="lg" class="hero__photo" />
         </div>
         <QuickFacts />

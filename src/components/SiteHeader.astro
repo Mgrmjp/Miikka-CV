@@ -9,13 +9,15 @@ type Props = {
   ctaHref?: string;
   ctaLabel?: string;
   ctaVariant?: "primary" | "secondary";
+  showName?: boolean;
 };
 
 const {
   navItems,
   ctaHref = "#yhteys",
   ctaLabel = "Ota yhteyttä",
-  ctaVariant = "primary"
+  ctaVariant = "primary",
+  showName = true
 } = Astro.props;
 
 const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
@@ -32,9 +34,9 @@ function isNavActive(href: string, download?: boolean) {
 
 <header class="site-header">
   <div class="site-header__inner container">
-    <a class="brand" href="/">
+    <a class="brand" href="/" aria-label={showName ? undefined : "Etusivulle"}>
       <ProfilePhoto size="sm" class="brand__avatar" alt="" />
-      <span class="brand__name">{profile.name}</span>
+      {showName && <span class="brand__name">{profile.name}</span>}
     </a>
 
     <nav class="site-nav" aria-label="Päävalikko">
@@ -63,6 +65,11 @@ function isNavActive(href: string, download?: boolean) {
       }
     </nav>
 
+    <label class="motion-toggle" hidden>
+      Animaatiot
+      <input type="checkbox" role="switch" />
+    </label>
+
     <a
       class:list={[
         "btn",
@@ -77,3 +84,32 @@ function isNavActive(href: string, download?: boolean) {
     </a>
   </div>
 </header>
+
+<script>
+  const toggle = document.querySelector<HTMLInputElement>(".motion-toggle input")!;
+  const system = matchMedia("(prefers-reduced-motion: reduce)");
+  let choice: string | null = null;
+  try {
+    choice = localStorage.getItem("animations");
+  } catch {
+    // The switch still works when browser storage is blocked.
+  }
+
+  function applyMotion() {
+    toggle.checked = choice === null ? !system.matches : choice === "on";
+    document.documentElement.classList.toggle("motion-on", toggle.checked);
+  }
+
+  applyMotion();
+  toggle.closest("label")!.hidden = false;
+  system.addEventListener("change", applyMotion);
+  toggle.addEventListener("change", () => {
+    choice = toggle.checked ? "on" : "off";
+    applyMotion();
+    try {
+      localStorage.setItem("animations", choice);
+    } catch {
+      // Keep the choice for this page only.
+    }
+  });
+</script>
