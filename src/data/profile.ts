@@ -17,7 +17,7 @@ export const profile = {
   title: "Full stack -kehittäjä | WordPress, WooCommerce ja integraatiot",
   technologies: ["WordPress", "WooCommerce", "PHP", "JavaScript", "SQL", "REST API", "ACF", "Gutenberg", "WP-CLI"],
   positioning:
-    "Kehitän verkkopalveluita, verkkokauppoja ja integraatioita. Kun tilaus ei päädy varastolle, jäljitän sen kulun verkkokaupasta taustajärjestelmiin asti.",
+    "Kehitän verkkopalveluita, verkkokauppoja ja integraatioita. Erityisesti minua kiinnostavat järjestelmien välinen tiedonkulku ja haastavien teknisten ongelmien ratkaiseminen.",
   motto: "Parhaat vuodet edessä",
   location: "Jyväskylä, Suomi",
   coordinates: {
