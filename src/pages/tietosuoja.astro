@@ -1,8 +1,9 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteHeader from "../components/SiteHeader.astro";
-import Section from "../components/Section.astro";
 import FooterViz from "../components/FooterViz.astro";
+import ExternalLinkIcon from "../components/ExternalLinkIcon.astro";
+import NewWindowHint from "../components/NewWindowHint.astro";
 import { navPortfolio, profile } from "../data/profile";
 ---
 
@@ -10,9 +11,12 @@ import { navPortfolio, profile } from "../data/profile";
   <SiteHeader navItems={navPortfolio} ctaVariant="secondary" />
 
   <main id="main">
-    <div class="container prose">
-      <Section id="tietosuoja" title="Tietosuojaseloste">
-        <p class="lede">Tämä tietosuojaseloste koskee verkkosivustolla <a href="https://miikkama.work">miikkama.work</a> kerättäviä henkilötietoja. Sivuston ylläpitäjä on <strong>{profile.name}</strong>.</p>
+    <div class="container">
+      <article class="prose">
+        <header class="prose__head">
+          <h1>Tietosuojaseloste</h1>
+          <p class="lede">Tämä tietosuojaseloste koskee verkkosivustolla <a href="https://miikkama.work">miikkama.work</a> kerättäviä henkilötietoja. Sivuston ylläpitäjä on <strong>{profile.name}</strong>.</p>
+        </header>
 
         <h2>1. Rekisterinpitäjä</h2>
         <p>
@@ -30,14 +34,14 @@ import { navPortfolio, profile } from "../data/profile";
           <li><strong>Viesti</strong> – yhteydenoton sisältö</li>
         </ul>
 
-        <h3>Cloudflare Turnstile</h3>
-        <p>Lomake käyttää Cloudflare Turnstile <em>invisible</em> -widgetiä roskapostin estoon. Turnstile tarkistaa selaimen käyttäytymisen perusteella, onko käyttäjä ihminen. Tämä tapahtuu ilman evästeitä eikä vaadi käyttäjältä toimenpiteitä. Turnstilen tietosuojaseloste: <a href="https://www.cloudflare.com/en-gb/privacypolicy/" rel="noopener noreferrer" target="_blank">Cloudflare Privacy Policy</a>.</p>
+        <h3>Roskapostin torjunta</h3>
+        <p>Palvelu rajoittaa lähetysyritysten määrää IP-osoitteen perusteella. Lisäksi käytössä voi olla Cloudflare Turnstile, joka arvioi selaimen toiminnan perusteella, onko lähettäjä ihminen. <a class="link-external" href="https://www.cloudflare.com/en-gb/privacypolicy/" rel="noopener noreferrer" target="_blank">Cloudflaren tietosuojaseloste<NewWindowHint /><ExternalLinkIcon /></a>.</p>
 
         <h2>3. Säilytysaika</h2>
-        <p>Tiedot poistetaan automaattisesti 12 kuukauden kuluttua yhteydenotosta. Tämän jälkeen viestiä, nimeä tai sähköpostiosoitetta ei ole enää tietokannassa.</p>
+        <p>Tietokannasta poistetaan päivittäin kaikki vähintään 12 kuukautta vanhat yhteydenotot. Poisto ei koske sähköpostiin lähetettyjä päiväkoosteita tai kirjeenvaihtoa.</p>
 
-        <h2>4. Tietojen luovutus kolmansille osapuolille</h2>
-        <p>Henkilötietoja <strong>ei luovuteta</strong> kolmansille osapuolille. Tietoja käytetään ainoastaan yhteydenottoon vastaamiseen.</p>
+        <h2>4. Yhteydenottojen sähköpostikooste</h2>
+        <p>Saan uusista yhteydenotoista päiväkoosteen sähköpostitse, jotta voin vastata viesteihin. Koosteen välittää Resend, joka käsittelee lähettäjän nimeä, sähköpostiosoitetta, lähetysaikaa ja viestin alkua (enintään 120 merkkiä).</p>
 
         <h2>5. Tekniset tietovarastot</h2>
         <p>Yhteydenottolomakkeen tiedot tallennetaan <strong>Cloudflare D1</strong> -tietokantaan (EU-alue). Sivusto on hostattu <strong>Cloudflare Workers</strong> -alustalla. Sivuston liikenne on salattu (HTTPS).</p>
@@ -56,8 +60,8 @@ import { navPortfolio, profile } from "../data/profile";
         <p>Yhteydenotot tietosuoja-asioissa: <a href={`mailto:${profile.email}`}>{profile.email}</a></p>
 
         <h2>8. Selosteen päivitys</h2>
-        <p>Tämä tietosuojaseloste on viimeksi päivitetty 24.6.2026.</p>
-      </Section>
+        <p>Tämä tietosuojaseloste on viimeksi päivitetty 29.12.2026.</p>
+      </article>
     </div>
   </main>
 
@@ -66,53 +70,71 @@ import { navPortfolio, profile } from "../data/profile";
 
 <style>
   .prose {
-    max-width: 48rem;
+    max-width: 44rem;
     margin: 0 auto;
-    padding: var(--space-2xl) 0 var(--space-3xl);
+    padding-block: clamp(2.5rem, 5vw, 4.5rem) var(--space-section);
+  }
+
+  .prose__head {
+    padding-bottom: var(--space-xl);
+    margin-bottom: var(--space-xl);
+    border-bottom: var(--rule);
   }
 
   .prose h1 {
-    font-size: 2rem;
-    line-height: 1.2;
-    margin: 0 0 var(--space-xs);
+    font: 800 clamp(2.125rem, 4.5vw, 3.5rem)/1.08 var(--font-heading);
+    letter-spacing: -0.045em;
+    margin: 0 0 var(--space-md);
   }
 
   .prose .lede {
-    font-size: 1.125rem;
+    font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
     line-height: 1.6;
     color: var(--color-muted);
-    margin: 0 0 var(--space-xl);
+    margin: 0;
   }
 
   .prose h2 {
-    font-size: 1.25rem;
+    font: 760 clamp(1.25rem, 2vw, 1.5rem)/1.25 var(--font-heading);
+    letter-spacing: -0.025em;
     margin: var(--space-2xl) 0 var(--space-sm);
   }
 
   .prose h3 {
-    font-size: 1rem;
+    font: 700 1.0625rem/1.3 var(--font-heading);
     margin: var(--space-lg) 0 var(--space-xs);
   }
 
   .prose p {
     margin: 0 0 var(--space-md);
     line-height: 1.7;
+    color: var(--color-muted);
   }
 
   .prose ul {
+    list-style: disc;
     margin: 0 0 var(--space-md);
     padding-left: 1.5rem;
+    color: var(--color-muted);
   }
 
   .prose li {
-    margin-bottom: 0.25rem;
-    line-height: 1.6;
+    margin-bottom: 0.35rem;
+    line-height: 1.65;
+  }
+
+  .prose li::marker {
+    color: var(--accent);
   }
 
   .prose a {
     color: var(--accent);
     text-decoration: underline;
     text-underline-offset: 2px;
+  }
+
+  .prose a:hover {
+    color: var(--accent-deep);
   }
 
   .prose strong {

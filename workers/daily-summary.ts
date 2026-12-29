@@ -25,6 +25,10 @@ interface Env {
 
 export default {
   async scheduled(_event: ScheduledEvent, env: Env, _ctx: ExecutionContext) {
+    await env.DB
+      .prepare("DELETE FROM contacts WHERE datetime(created_at, '+12 months') <= datetime('now')")
+      .run();
+
     const yesterday = new Date();
     yesterday.setDate(yesterday.getDate() - 1);
     const start = yesterday.toISOString().slice(0, 10) + " 00:00:00";

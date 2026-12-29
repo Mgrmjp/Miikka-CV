@@ -25,7 +25,7 @@ Astro (static)          Cloudflare Worker         D1 (SQLite)
 
 **Bot prevention:** Cloudflare Turnstile (invisible, ei cookieita, yksityisyysystävällinen).
 
-**Tietojen säilytys:** Nimi, sähköposti ja viesti D1-tietokannassa. Poistuu automaattisesti 12 kk jälkeen. Ei jakoa kolmansille osapuolille. Vain yhteydenottoon vastaamiseen.
+**Tietojen säilytys:** Päiväkoosteen worker poistaa D1:stä vähintään 12 kuukautta vanhat yhteydenotot myös päivinä, jolloin uusia viestejä ei ole. Poisto ei koske sähköpostia.
 
 ## Käyttöönotto
 
@@ -93,6 +93,8 @@ wrangler deploy
 
 ### 8. Deploy cron-worker
 
+Ota tämä worker käyttöön erikseen. Ensimmäinen ajastettu ajo poistaa myös aiemmin tallennetut vähintään 12 kuukautta vanhat yhteydenotot.
+
 ```bash
 cd workers
 wrangler deploy --name miikkan-cv-summary
@@ -134,6 +136,4 @@ wrangler dev --d1 DB=miikkacv-contacts
 
 ## Tietosuoja (GDPR)
 
-Lomakkeen alapuolella näytettävä teksti:
-
-> **Miten tietoja käsitellään:** Nimi ja sähköposti tallennetaan Cloudflare D1 -tietokantaan viestin kera. Tietoja käytetään ainoastaan yhteydenottoon vastaamiseen. Niitä ei luovuteta kolmansille osapuolille. Tiedot poistetaan automaattisesti 12 kuukauden jälkeen. Cloudflare Turnstile suojaa lomakkeen roskapostilta (tietosuojaseloste).
+Resend välittää päiväkoosteen, joka sisältää nimen, sähköpostiosoitteen, lähetysajan ja viestin alun (enintään 120 merkkiä). Lomakkeelta on linkki [tietosuojaselosteeseen](../src/pages/tietosuoja.astro).
