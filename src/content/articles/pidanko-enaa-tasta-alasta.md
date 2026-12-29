@@ -14,7 +14,7 @@ Silti työ tuntuu ajoittain raskaammalta kuin koskaan aikaisemmin.
 
 ## Jatkuvasti kasvavat vaatimukset
 
-Aloittaessani työuraani vuonna 2021 tekeminen oli huomattavasti manuaalisempaa. Google, Stack Overflow ja dokumentaatiot tulivat tutuiksi. Ratkaisuja etsittiin, kokeiltiin ja kirjoitettiin pitkälti käsin.
+Kun aloitin Into-Digitalilla vuonna 2021, tein paljon enemmän käsin. Google, Stack Overflow ja dokumentaatiot tulivat tutuiksi. Etsin ratkaisuja, kokeilin niitä ja kirjoitin koodin itse.
 
 Vuosien varrella oma osaaminen on karttunut, vastuu kasvanut ja ratkaistavat ongelmat monimutkaistuneet.
 
