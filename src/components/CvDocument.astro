@@ -9,8 +9,10 @@ import ProfilePhoto from "./ProfilePhoto.astro";
 import {
   cvCaseStudies,
   cvPage,
+  cvPrintSkills,
   cvSections,
   technicalSkillGroups,
+  earlyExperience,
   educationEntries,
   experiences,
   featuredClients,
@@ -31,36 +33,39 @@ const { age, printable = false } = Astro.props;
 <main id="main" class:list={["page-cv", printable && "page-cv--print"]}>
   <header class="cv-hero">
     <div class="cv-hero__layout">
-      <ProfilePhoto size="md" class="cv-hero__photo" />
+      {printable ? (
+        <ProfilePhoto size="md" class="cv-hero__photo" />
+      ) : (
+        <div class="hero__photo-frame cv-hero__photo" style={{ "--portrait": `url("${profile.avatarWebp}")` }}>
+          <ProfilePhoto size="lg" class="hero__photo" />
+        </div>
+      )}
       <div class="cv-hero__content">
-        <h1>{profile.name}</h1>
-        <p class="cv-hero__title">{profile.title}</p>
-        <p class="cv-hero__tagline">{profile.tagline}</p>
-        <p class="cv-hero__intro">{cvPage.intro}</p>
+        <h1>{profile.name}{printable && <span class="cv-hero__age"> {age}-vuotias</span>}</h1>
+        <p class="cv-hero__title">{cvPage.title}</p>
+        <div class="cv-hero__intro">
+          {(printable ? cvPage.printIntro : cvPage.intro).map((paragraph) => <p>{paragraph}</p>)}
+        </div>
         {
           printable ? (
             <p class="cv-hero__contact-line">
               <a href={`mailto:${profile.email}`}>{profile.email}</a>
-              <span aria-hidden="true"> · </span>
               <a class="link-external" href={profile.linkedin} rel="noopener noreferrer" target="_blank">
                 LinkedIn
                 <NewWindowHint />
                 <ExternalLinkIcon />
               </a>
-              <span aria-hidden="true"> · </span>
               <a class="link-external" href={profile.github} rel="noopener noreferrer" target="_blank">
                 GitHub
                 <NewWindowHint />
                 <ExternalLinkIcon />
               </a>
-              <span aria-hidden="true"> · </span>
               <a href="https://miikkama.work/">miikkama.work</a>
-              <span aria-hidden="true"> · </span>
-              {profile.location}
+              <span>{profile.location}</span>
             </p>
           ) : (
             <div class="actions cv-print-hide">
-              <a class="btn btn--primary" href={profile.cvPath} download>
+              <a class="btn btn--primary" href={profile.cvPath} download data-glitch={cvSections.downloadPdf}>
                 {cvSections.downloadPdf}
               </a>
               <CvPreviewButton />
@@ -74,7 +79,7 @@ const { age, printable = false } = Astro.props;
                 <NewWindowHint />
                 <ExternalLinkIcon />
               </a>
-              <a class="btn btn--ghost" href="/">{cvSections.portfolioLink}</a>
+              <a class="btn btn--ghost" href="/#tyonaytteet">{cvSections.portfolioLink}</a>
             </div>
           )
         }
@@ -89,23 +94,36 @@ const { age, printable = false } = Astro.props;
         experiences.map((job) => (
           <article class="cv-job card">
             <CompanyLink name={job.company} url={job.url} />
-            <p class="cv-job__role">{job.role}</p>
-            <p class="cv-job__period">
-              {job.period} · {job.location}
-            </p>
+            {printable ? (
+              <>
+                <p class="cv-job__period">{job.period.endsWith("–") ? `${job.period} nykyhetki` : job.period}</p>
+                <p class="cv-job__role">{job.role} · {job.location}</p>
+              </>
+            ) : (
+              <>
+                <p class="cv-job__role">{job.role}</p>
+                <p class="cv-job__period">{job.period} · {job.location}</p>
+              </>
+            )}
             <ul>
               {job.bullets.map((item) => <li>{item}</li>)}
             </ul>
           </article>
         ))
       }
+      <p class="cv-job__background">{earlyExperience}</p>
     </div>
   </section>
 
   <section class="cv-block" aria-labelledby="cv-skills">
     <h2 id="cv-skills" class="cv-block__title">{cvSections.skills}</h2>
     <div class="cv-skills">
-      <SkillGroups groups={technicalSkillGroups} />
+      {printable ? cvPrintSkills.map((group) => (
+        <article>
+          <h3>{group.label}</h3>
+          <p>{group.text}</p>
+        </article>
+      )) : <SkillGroups groups={technicalSkillGroups} />}
     </div>
   </section>
 
@@ -115,15 +133,20 @@ const { age, printable = false } = Astro.props;
       {
         cvCaseStudies.map((study, index) => (
           <article class="cv-case card">
-            <div class="cv-case__head">
-              <span class="cv-case__index">Case {String(index + 1).padStart(2, "0")}</span>
-              <ul class="tag-row" aria-label={cvSections.tech}>
-                {study.tags.map((tag) => <li>{tag}</li>)}
-              </ul>
-            </div>
+            {!printable && (
+              <div class="cv-case__head">
+                <span class="cv-case__index">Case {String(index + 1).padStart(2, "0")}</span>
+                <ul class="tag-row" aria-label={cvSections.tech}>
+                  {study.tags.map((tag) => <li>{tag}</li>)}
+                </ul>
+              </div>
+            )}
             <h3>{study.title}</h3>
             {printable ? (
-              <p>{study.work} {study.result}</p>
+              <>
+                <span class="cv-case__tech">{study.tags.join(", ")}</span>
+                <p>{study.work} <strong>{study.result}</strong></p>
+              </>
             ) : (
               <dl class="cv-case__details">
                 <div>
@@ -205,8 +228,9 @@ const { age, printable = false } = Astro.props;
               <p class="cv-edu-degree">{entry.title}</p>
               <p class="cv-edu-school">
                 {entry.org}
-                {"period" in entry && entry.period ? ` · ${entry.period}` : ""}
+                {!printable && "period" in entry ? ` · ${entry.period}` : ""}
               </p>
+              {printable && "period" in entry && <span>{entry.period}</span>}
             </li>
           ))
         }
@@ -241,17 +265,29 @@ const { age, printable = false } = Astro.props;
         <div class="cv-contact card">
           <ul class="cv-contact__list">
             <li class="cv-contact__item">
-              <span class="cv-contact__key">{cvSections.contactEmail}</span>
+              <span class="sr-only">{cvSections.contactEmail}</span>
+              <svg class="cv-contact__icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="2" y="4.5" width="20" height="15" rx="2" />
+                <path d="m3 6 9 7 9-7" />
+              </svg>
               <a class="cv-contact__value" href={`mailto:${profile.email}`}>
                 {profile.email}
               </a>
             </li>
             <li class="cv-contact__item">
-              <span class="cv-contact__key">{cvSections.contactAge}</span>
+              <span class="sr-only">{cvSections.contactAge}</span>
+              <svg class="cv-contact__icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="16" rx="2" />
+                <path d="M7 3v4m10-4v4M3 10h18m-14 5h3" />
+              </svg>
               <span class="cv-contact__value">{age} v</span>
             </li>
             <li class="cv-contact__item">
-              <span class="cv-contact__key">{cvSections.contactLocation}</span>
+              <span class="sr-only">{cvSections.contactLocation}</span>
+              <svg class="cv-contact__icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
               <span class="cv-contact__value cv-contact__value--stack">
                 {profile.location}
                 <Coordinates class="cv-contact__coordinates" />

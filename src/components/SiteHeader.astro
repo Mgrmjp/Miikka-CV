@@ -17,13 +17,17 @@ const {
   ctaHref = "#yhteys",
   ctaLabel = "Ota yhteyttä",
   ctaVariant = "primary",
-  showName = true
+  showName = false
 } = Astro.props;
 
 const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
 
+function resolveHref(href: string) {
+  return href.startsWith("#") && pathname !== "/" ? `/${href}` : href;
+}
+
 function isNavActive(href: string, download?: boolean) {
-  if (download || href.startsWith("#") || href.startsWith("http") || href.startsWith("mailto:")) {
+  if (download || href.includes("#") || href.startsWith("http") || href.startsWith("mailto:")) {
     return false;
   }
   const target = href.replace(/\/$/, "") || "/";
@@ -35,8 +39,21 @@ function isNavActive(href: string, download?: boolean) {
 <header class="site-header">
   <div class="site-header__inner container">
     <a class="brand" href="/" aria-label={showName ? undefined : "Etusivulle"}>
-      <ProfilePhoto size="sm" class="brand__avatar" alt="" />
-      {showName && <span class="brand__name">{profile.name}</span>}
+      {showName ? (
+        <>
+          <ProfilePhoto size="sm" class="brand__avatar" alt="" />
+          <span class="brand__name">{profile.name}</span>
+        </>
+      ) : (
+        <span class="brand__mark" aria-hidden="true" data-full-name={profile.name}>
+          <span class="brand__mark-sizer">
+            <span class="brand__mark-text">{profile.name}</span><span class="brand__mark-prompt">&gt;_</span>
+          </span>
+          <span class="brand__mark-live">
+            <span class="brand__mark-text">mm</span><span class="brand__mark-prompt">&gt;<span class="brand__mark-cursor">_</span></span>
+          </span>
+        </span>
+      )}
     </a>
 
     <nav class="site-nav" aria-label="Päävalikko">
@@ -47,7 +64,7 @@ function isNavActive(href: string, download?: boolean) {
           return (
             <a
               class:list={[isExternal && "link-external", active && "is-active"]}
-              href={item.href}
+              href={resolveHref(item.href)}
               {...active ? { "aria-current": "page" } : {}}
               {...item.download ? { download: true } : {}}
               {...isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {}}
@@ -78,7 +95,7 @@ function isNavActive(href: string, download?: boolean) {
         ctaVariant === "primary" && "btn--primary",
         ctaVariant === "secondary" && "btn--secondary"
       ]}
-      href={ctaHref}
+      href={resolveHref(ctaHref)}
     >
       {ctaLabel}
     </a>
@@ -95,14 +112,100 @@ function isNavActive(href: string, download?: boolean) {
     // The switch still works when browser storage is blocked.
   }
 
+  const brandMark = document.querySelector<HTMLElement>(".brand__mark");
+  const brandText = brandMark?.querySelector<HTMLElement>(".brand__mark-live .brand__mark-text") ?? null;
+  const fullName = brandMark?.dataset.fullName || "Miikka Mäkelä";
+  const narrowHeader = matchMedia("(max-width: 900px)");
+  let brandTimer: number | undefined;
+  let brandRun = 0;
+
+  function resetBrand() {
+    window.clearTimeout(brandTimer);
+    brandTimer = undefined;
+    brandRun += 1;
+    if (!brandMark || !brandText) return;
+    brandMark.classList.remove("is-expanded", "is-typing", "is-shining");
+    brandText.textContent = "mm";
+  }
+
+  function sleep(ms: number, run: number): Promise<boolean> {
+    return new Promise((resolve) => {
+      brandTimer = window.setTimeout(() => {
+        resolve(run === brandRun && document.documentElement.classList.contains("motion-on"));
+      }, ms);
+    });
+  }
+
+  async function runBrandLoop(run: number) {
+    if (!brandMark || !brandText) return;
+    while (run === brandRun && document.documentElement.classList.contains("motion-on")) {
+      if (!(await sleep(10000 + Math.random() * 12000, run))) return;
+      if (document.hidden) continue;
+
+      if (narrowHeader.matches) {
+        brandMark.classList.add("is-shining");
+        if (!(await sleep(1400, run))) return;
+        brandMark.classList.remove("is-shining");
+        continue;
+      }
+
+      brandMark.classList.add("is-typing");
+      for (let i = "mm".length - 1; i >= 0; i -= 1) {
+        brandText.textContent = "mm".slice(0, i);
+        if (!(await sleep(95, run))) return;
+      }
+
+      if (!(await sleep(180, run))) return;
+
+      brandMark.classList.add("is-expanded");
+      for (let i = 1; i <= fullName.length; i += 1) {
+        brandText.textContent = fullName.slice(0, i);
+        if (!(await sleep(90 + Math.random() * 45, run))) return;
+      }
+
+      brandMark.classList.remove("is-typing");
+      brandMark.classList.add("is-shining");
+      if (!(await sleep(1400, run))) return;
+      brandMark.classList.remove("is-shining");
+
+      if (!(await sleep(3800 + Math.random() * 1800, run))) return;
+
+      brandMark.classList.add("is-typing");
+      for (let i = fullName.length - 1; i >= 0; i -= 1) {
+        brandText.textContent = fullName.slice(0, i);
+        if (!(await sleep(58, run))) return;
+      }
+
+      if (!(await sleep(180, run))) return;
+
+      brandMark.classList.remove("is-expanded");
+      for (let i = 1; i <= "mm".length; i += 1) {
+        brandText.textContent = "mm".slice(0, i);
+        if (!(await sleep(105, run))) return;
+      }
+
+      brandMark.classList.remove("is-typing");
+    }
+  }
+
   function applyMotion() {
     toggle.checked = choice === null ? !system.matches : choice === "on";
     document.documentElement.classList.toggle("motion-on", toggle.checked);
+    resetBrand();
+    if (toggle.checked && brandMark && brandText) {
+      runBrandLoop(brandRun);
+    }
   }
 
   applyMotion();
   toggle.closest("label")!.hidden = false;
   system.addEventListener("change", applyMotion);
+  narrowHeader.addEventListener("change", () => {
+    if (toggle.checked && brandMark && brandText) {
+      resetBrand();
+      runBrandLoop(brandRun);
+    }
+  });
   toggle.addEventListener("change", () => {
     choice = toggle.checked ? "on" : "off";
     applyMotion();

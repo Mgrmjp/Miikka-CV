@@ -7,14 +7,26 @@ type Props = {
   name: string;
   url: string;
   hostname: string;
+  preview: string;
   description: string;
   tags: readonly string[];
 };
 
-const { name, url, hostname, description, tags } = Astro.props;
+const { name, url, hostname, preview, description, tags } = Astro.props;
 ---
 
 <article class="project-card">
+  <a
+    class="project-card__media"
+    href={url}
+    rel="noopener noreferrer"
+    target="_blank"
+    tabindex="-1"
+    aria-hidden="true"
+  >
+    <img src={preview} alt={`Kuvakaappaus: ${name}`} width="1180" height="840" loading="lazy" decoding="async" />
+    <ExternalLinkIcon />
+  </a>
   <div class="project-card__main">
     <h3 class="project-card__title">
       <a class="link-external" href={url} rel="noopener noreferrer" target="_blank">
@@ -27,7 +39,7 @@ const { name, url, hostname, description, tags } = Astro.props;
     <p class="project-card__desc">{description}</p>
   </div>
   <div class="project-card__foot">
-    <ul class="project-card__tags" aria-label="Teknologiat">
+    <ul class="tag-row" aria-label="Teknologiat">
       {tags.map((tag) => <li>{tag}</li>)}
     </ul>
     <a class="project-card__cta link-external" href={url} rel="noopener noreferrer" target="_blank">

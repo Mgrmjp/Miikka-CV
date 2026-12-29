@@ -17,7 +17,7 @@ import { navPortfolio, profile } from "../data/profile";
           Etsimääsi osoitetta ei ole olemassa. Jos tämä on virhe,
           <a href={`mailto:${profile.email}`}>kerro siitä minulle</a>.
         </p>
-        <a href="/" class="btn btn--primary">&larr; Etusivulle</a>
+        <a href="/" class="btn btn--primary" data-glitch="← Etusivulle">&larr; Etusivulle</a>
       </div>
     </div>
   </main>
@@ -40,17 +40,15 @@ import { navPortfolio, profile } from "../data/profile";
   }
 
   .not-found__code {
-    font-size: 5rem;
-    font-weight: 800;
-    line-height: 1;
-    margin: 0 0 var(--space-xs);
+    font: 850 clamp(4.5rem, 12vw, 8rem)/0.95 var(--font-heading);
+    margin: 0 0 var(--space-sm);
     color: var(--accent);
-    letter-spacing: -0.05em;
+    letter-spacing: -0.06em;
   }
 
   .not-found__message {
-    font-size: 1.125rem;
-    font-weight: 600;
+    font: 750 clamp(1.375rem, 2.5vw, 1.75rem)/1.2 var(--font-heading);
+    letter-spacing: -0.03em;
     margin: 0 0 var(--space-md);
     color: var(--color-ink);
   }

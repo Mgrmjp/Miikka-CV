@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CvDocument from "../components/CvDocument.astro";
+import FooterViz from "../components/FooterViz.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import { cvPage, getAge, navCv, profile } from "../data/profile";
 
@@ -9,10 +10,12 @@ export const prerender = false;
 const age = getAge();
 ---
 
-<BaseLayout title={`${profile.name} | Ansioluettelo`} description={cvPage.intro}>
-  <SiteHeader navItems={navCv} ctaHref={`mailto:${profile.email}`} ctaLabel="Sähköposti" />
+<BaseLayout title={`${profile.name} | Ansioluettelo`} description={cvPage.intro.join(" ")}>
+  <SiteHeader navItems={navCv} ctaHref={`mailto:${profile.email}`} ctaLabel="Sähköposti" ctaVariant="secondary" />
 
-  <div class="container container--narrow">
+  <div class="container">
     <CvDocument age={age} />
   </div>
+
+  <FooterViz />
 </BaseLayout>

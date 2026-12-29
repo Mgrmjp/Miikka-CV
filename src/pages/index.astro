@@ -1,11 +1,11 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import "../styles/portfolio-motion.css";
 import FooterViz from "../components/FooterViz.astro";
 import Hero from "../components/Hero.astro";
 import HelpCards from "../components/HelpCards.astro";
 import TechnicalCoreSection from "../components/TechnicalCoreSection.astro";
 import NewWindowHint from "../components/NewWindowHint.astro";
+import ExternalLinkIcon from "../components/ExternalLinkIcon.astro";
 import Section from "../components/Section.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import StoryArticle from "../components/StoryArticle.astro";
@@ -16,6 +16,7 @@ import { getCollection } from "astro:content";
 import {
   about,
   contactCta,
+  earlyExperience,
   experiences,
   getAge,
   helpSection,
@@ -24,6 +25,7 @@ import {
   personalProjectsSection,
   portfolio,
   profile,
+  quickFacts,
   cvCaseStudies
 } from "../data/profile";
 
@@ -45,16 +47,9 @@ const latestArticles = allArticles
   <main id="main" class="page-portfolio">
     <div class="container">
       <Hero />
-    </div>
-
-    <div class="container">
-      <section class="help-section" id="apua" aria-labelledby="apua-title">
-        <header class="help-section__head">
-          <h2 id="apua-title">{helpSection.title}</h2>
-          <p class="help-section__intro">{helpSection.intro}</p>
-        </header>
+      <Section id="apua" title={helpSection.title} intro={helpSection.intro}>
         <HelpCards />
-      </section>
+      </Section>
     </div>
 
     <div class="case-band">
@@ -69,7 +64,7 @@ const latestArticles = allArticles
             {
               cvCaseStudies.map((story, i) => (
                 <StoryArticle
-                  index={`0${i + 1}`}
+                  number={i + 1}
                   title={story.title}
                   mess={story.problem}
                   work={story.work}
@@ -83,10 +78,11 @@ const latestArticles = allArticles
       </div>
     </div>
 
-    <div class="proof-strips">
-      <TechnicalCoreSection />
+    <div class="expertise-band">
+      <div class="container">
+        <TechnicalCoreSection />
+      </div>
     </div>
-
     <div class="container">
       <Section
         id="kokemus"
@@ -101,8 +97,10 @@ const latestArticles = allArticles
                 <div class="timeline__body">
                   <h3 class="timeline__role">{job.role}</h3>
                   <p class="timeline__meta">
-                    <a class="timeline__company" href={job.url} rel="noopener noreferrer" target="_blank">
+                    <a class="timeline__company link-external" href={job.url} rel="noopener noreferrer" target="_blank">
                       {job.company}
+                      <NewWindowHint />
+                      <ExternalLinkIcon />
                     </a>
                     <span class="timeline__sep">·</span>
                     <span>{job.period}</span>
@@ -116,11 +114,13 @@ const latestArticles = allArticles
               </article>
             ))
           }
+          <p class="about-short">{earlyExperience}</p>
         </div>
       </Section>
 
       <Section
         id="omat"
+        variant="stacked"
         title={personalProjectsSection.title}
         intro={personalProjectsSection.intro}
       >
@@ -131,6 +131,7 @@ const latestArticles = allArticles
                 name={project.name}
                 url={project.url}
                 hostname={project.hostname}
+                preview={project.preview}
                 description={project.description}
                 tags={project.tags}
               />
@@ -139,89 +140,68 @@ const latestArticles = allArticles
         </div>
       </Section>
 
-      <Section id="mina" title={about.title}>
+      <Section id="mina" title={about.title} subtitle={quickFacts.role}>
         <div class="about-body">
           <p class="about-short">Olen {getAge()}-vuotias {about.intro}</p>
+          <p class="about-short">{quickFacts.body}</p>
           {about.paragraphs.map((p) => <p class="about-short">{p}</p>)}
           <p class="about-short about-short--link">
-            <a href="/cv">Ansioluettelo</a>: kokemus, asiakastyö, koulutus ja kielet.
+            <a href="/cv">Ansioluettelo</a>: kokemus, asiakastyö, koulutus ja kielet. {quickFacts.cvUpdated}.
           </p>
         </div>
       </Section>
+      {latestArticles.length > 0 && (
+        <Section id="ajatuksia" variant="stacked" title="Ajatuksia">
+          <a slot="action" href="/ajatuksia" class="btn teaser__cta">Lue kaikki kirjoitukset</a>
+          <div class="teaser-grid">
+            {latestArticles.map((a) => (
+              <ArticleCard
+                heading="h3"
+                slug={a.id.replace(/\.md$/, "")}
+                title={a.data.title}
+                description={a.data.description}
+                pubDate={a.data.pubDate}
+              />
+            ))}
+          </div>
+        </Section>
+      )}
     </div>
 
-    {latestArticles.length > 0 && (
-      <div class="teaser-band">
-        <div class="container">
-            <Section id="ajatuksia" title="Pohdintaa WordPressista, suorituskyvystä ja käytännön ongelmanratkaisusta" intro="Kirjoitan ylös asioita, joita opin tuotantoympäristöissä.">
-            <div class="teaser-grid">
-              {latestArticles.map((a) => (
-                <ArticleCard
-                  slug={a.id.replace(/\.md$/, "")}
-                  title={a.data.title}
-                  description={a.data.description}
-                  pubDate={a.data.pubDate}
-                />
-              ))}
-            </div>
-            <div class="teaser__cta">
-              <a href="/ajatuksia" class="btn btn--secondary">Lue kaikki kirjoitukset</a>
-            </div>
-          </Section>
-        </div>
-      </div>
-    )}
-
-    <div class="contact-band" id="yhteys">
-      <div class="container">
-        <header class="contact-band__head">
-          <h2>{contactCta.title}</h2>
-          <p class="contact-band__sub">{contactCta.support}</p>
-        </header>
-        <div class="contact-band__grid">
-          <div class="contact-band__main">
-            <ContactForm turnstileSiteKey={import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "0x4AAAAAAA0xEXAMPLE"} />
-          </div>
-          <aside class="contact-band__aside">
-            <p class="contact-band__aside-title">Suorat kanavat</p>
+    <section id="yhteys" class="contact-band" aria-labelledby="yhteys-title">
+      <div class="container contact-band__grid">
+        <div class="contact-band__intro">
+          <h2 id="yhteys-title">{contactCta.title}</h2>
+          <p>{contactCta.support}</p>
+          <nav aria-label="Suorat kanavat">
+            <a class="contact-band__email" href={`mailto:${profile.email}`}>{profile.email}</a>
             <ul class="contact-band__links">
               {
                 contactCta.links.map((link) => (
                   <li>
                     <a
-                      class="contact-band__link link-external"
+                      class="link-external"
                       href={link.href}
                       {...link.external ? { target: "_blank", rel: "noopener noreferrer" } : {}}
                       {...link.download ? { download: true } : {}}
                     >
                       {link.label}
-                      {link.external ? <NewWindowHint /> : null}
+                      {link.external && <><NewWindowHint /><ExternalLinkIcon /></>}
                     </a>
                   </li>
                 ))
               }
             </ul>
-            <p class="contact-band__note">Vastaan yleensä arkipäivisin. Ei myyntipuhetta ennen kuin näen, mikä on rikki.</p>
-          </aside>
+          </nav>
+          <p class="contact-band__note">Vastaan yleensä arkipäivisin.</p>
         </div>
+        <ContactForm turnstileSiteKey={import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "0x4AAAAAAA0xEXAMPLE"} />
       </div>
-    </div>
+    </section>
   </main>
 
   <FooterViz />
   <script>
-    const borders = new ResizeObserver((entries) => {
-      for (const { target, borderBoxSize: [size] } of entries) {
-        if (!(target instanceof HTMLElement)) continue;
-        const corner = -Math.atan2(size.inlineSize, size.blockSize);
-        target.style.setProperty("--border-start", `${corner}rad`);
-      }
-    });
-
-    document.querySelectorAll(".page-portfolio :is(.quick-facts, .help-card, .story-card, .skill-group, .project-card)").forEach((card) => {
-      borders.observe(card, { box: "border-box" });
-    });
-
     const dividers = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
@@ -230,26 +210,8 @@ const latestArticles = allArticles
       }
     }, { rootMargin: "0px 0px -10% 0px" });
 
-    document.querySelectorAll(".page-portfolio .section:not(.section--cases)").forEach((section) => {
+    document.querySelectorAll(".page-portfolio .section, .credibility-row").forEach((section) => {
       dividers.observe(section);
     });
-
-    const portrait = document.querySelector<HTMLElement>(".hero__photo-frame");
-    if (portrait) {
-      const glitch = () => {
-        window.setTimeout(() => {
-          if (document.hidden || !document.documentElement.classList.contains("motion-on")) {
-            glitch();
-            return;
-          }
-          portrait.classList.add("is-glitching");
-          window.setTimeout(() => {
-            portrait.classList.remove("is-glitching");
-            glitch();
-          }, 650);
-        }, 5000 + Math.random() * 10000);
-      };
-      glitch();
-    }
   </script>
 </BaseLayout>

@@ -1,6 +1,6 @@
 ---
 type Props = {
-  index: string;
+  number: number;
   title: string;
   mess: string;
   work: string;
@@ -8,17 +8,17 @@ type Props = {
   tags: readonly string[];
 };
 
-const { index, title, mess, work, outcome, tags } = Astro.props;
+const { number, title, mess, work, outcome, tags } = Astro.props;
 ---
 
-<article class="story-card card">
-  <div class="story-card__head">
-    <span class="story-card__index">Case {index}</span>
+<article class="story-card">
+  <span class="story-number" aria-hidden="true">{String(number).padStart(2, "0")}</span>
+  <header>
+    <h3>{title}</h3>
     <ul class="tag-row" aria-label="Työkalut">
       {tags.map((tag) => <li>{tag}</li>)}
     </ul>
-  </div>
-  <h3>{title}</h3>
+  </header>
   <dl class="story-card__details">
     <div>
       <dt>Ongelma</dt>

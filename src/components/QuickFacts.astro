@@ -1,11 +1,15 @@
 ---
 import { quickFacts } from "../data/profile";
+import Coordinates from "./Coordinates.astro";
 ---
 
-<aside class="quick-facts card" aria-label={quickFacts.label}>
-  <div class="quick-facts__badge">{quickFacts.currently}</div>
-  <p class="quick-facts__role">{quickFacts.role}</p>
-  <p class="quick-facts__body">{quickFacts.body}</p>
-  <p class="quick-facts__location">{quickFacts.location}</p>
-  <p class="quick-facts__updated">{quickFacts.cvUpdated}</p>
+<aside class="quick-facts" aria-label={quickFacts.label}>
+  <div class="quick-facts__work">
+    <span>{quickFacts.currently}</span>
+    <strong>{quickFacts.workplace}</strong>
+  </div>
+  <div class="quick-facts__place">
+    <span>{quickFacts.location}</span>
+    <Coordinates />
+  </div>
 </aside>

@@ -27,6 +27,12 @@ for (const vp of viewports) {
     assert.match(await page.locator(".hero__lead").textContent(), /\u00ad/);
     const protectedText = await page.locator("main a, main code, main pre").allTextContents();
     assert.doesNotMatch(protectedText.join(""), /\u00ad/);
+    for (const project of await page.locator(".project-card").all()) {
+      const preview = project.locator("img");
+      await preview.scrollIntoViewIfNeeded();
+      await preview.evaluate((image) => image.decode());
+    }
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   }
 
   await page.screenshot({

@@ -1,5 +1,5 @@
 ---
-type Variant = "default" | "inset" | "cases" | "contact";
+type Variant = "default" | "inset" | "cases" | "contact" | "stacked";
 
 type Props = {
   id: string;
@@ -21,6 +21,7 @@ const { id, title, subtitle, intro, variant = "default" } = Astro.props;
     <h2 id={`${id}-title`} class="section__title">{title}</h2>
     {subtitle && <p class="section__subtitle">{subtitle}</p>}
     {intro && <p class="section__intro">{intro}</p>}
+    <slot name="action" />
   </header>
   <div class="section__body">
     <slot />

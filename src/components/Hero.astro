@@ -8,18 +8,18 @@ const workLabel = "Katso työnäytteet";
 
 <header class="hero">
   <div class="hero__layout">
+    <h1>{profile.name}</h1>
+    <p class="hero__headline">{hero.headline}</p>
     <div class="hero__content">
-      <h1>{profile.name}</h1>
-      <p class="hero__headline">{hero.headline}</p>
       <p class="hero__lead">{hero.support}</p>
       <div class="actions hero__actions">
-          <a class="btn btn--primary" href="#tyonaytteet" data-glitch={workLabel}>{workLabel}</a>
-          <a class="btn btn--secondary" href={profile.cvPath} download>
+        <a class="btn btn--primary" href="#tyonaytteet" data-glitch={workLabel}>{workLabel}</a>
+        <a class="text-link" href={profile.cvPath} download>
           {cvSections.downloadPdfShort}
         </a>
       </div>
       <ul class="hero__tech-strip" aria-label="Teknologiat">
-        {hero.techStrip.map((tech) => (
+        {profile.technologies.map((tech) => (
           <li>{tech}</li>
         ))}
       </ul>
@@ -30,8 +30,8 @@ const workLabel = "Katso työnäytteet";
         <div class="hero__photo-frame" style={{ "--portrait": `url("${profile.avatarWebp}")` }}>
           <ProfilePhoto size="lg" class="hero__photo" />
         </div>
-        <QuickFacts />
       </div>
+      <QuickFacts />
     </div>
   </div>
 

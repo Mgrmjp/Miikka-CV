@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import "../styles/portfolio-motion.css";
 import CvPreviewModal from "../components/CvPreviewModal.astro";
 import { profile } from "../data/profile";
 
@@ -25,6 +26,7 @@ const personSchema = {
   "@type": "Person",
   name: profile.name,
   jobTitle: profile.title,
+  knowsAbout: profile.technologies,
   email: profile.email,
   url: Astro.site?.toString(),
   address: {
@@ -51,9 +53,20 @@ const personSchema = {
     <title>{title}</title>
     <script is:inline>
       document.documentElement.classList.add("fonts-loading");
+      let userScrolled = false;
+      const markScrolled = () => { userScrolled = true; };
+      for (const evt of ["wheel", "touchstart", "keydown"]) {
+        addEventListener(evt, markScrolled, { once: true, passive: true });
+      }
       document.addEventListener("DOMContentLoaded", async () => {
         await document.fonts.ready;
         document.documentElement.classList.remove("fonts-loading");
+        if (!userScrolled && location.hash) {
+          try {
+            const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+            if (target) requestAnimationFrame(() => target.scrollIntoView({ behavior: "instant" }));
+          } catch {}
+        }
       });
     </script>
 
@@ -62,8 +75,6 @@ const personSchema = {
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="canonical" href={canonicalURL} />
-
-    <link rel="preload" href="/fonts/SpaceGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin />
 
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title} />
@@ -85,6 +96,24 @@ const personSchema = {
     <script>
       import "../scripts/hyphenate.js";
       import "../scripts/progressive-images.ts";
+
+      const portrait = document.querySelector<HTMLElement>(".hero__photo-frame");
+      if (portrait) {
+        const glitch = () => {
+          window.setTimeout(() => {
+            if (document.hidden || !document.documentElement.classList.contains("motion-on")) {
+              glitch();
+              return;
+            }
+            portrait.classList.add("is-glitching");
+            window.setTimeout(() => {
+              portrait.classList.remove("is-glitching");
+              glitch();
+            }, 650);
+          }, 5000 + Math.random() * 10000);
+        };
+        glitch();
+      }
     </script>
   </body>
 </html>

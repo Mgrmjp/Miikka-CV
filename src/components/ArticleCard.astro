@@ -4,25 +4,27 @@ type Props = {
   title: string;
   description: string;
   pubDate: Date;
+  heading?: "h2" | "h3";
   readingMinutes?: number;
   ogImage?: string;
   tags?: readonly string[];
 };
 
-const { slug, title, description, pubDate, readingMinutes, ogImage, tags } = Astro.props;
+const { slug, title, description, pubDate, heading: Heading = "h2", readingMinutes, ogImage, tags } = Astro.props;
 
 const dateFmt = new Intl.DateTimeFormat("fi", {
   day: "numeric",
-  month: "long",
+  month: "numeric",
+  timeZone: "UTC",
   year: "numeric"
 });
 ---
 
 <article class="article-card">
-  <p class="article-card__date">{dateFmt.format(pubDate)}</p>
-  <h2 class="article-card__title">
+  <time class="article-card__date" datetime={pubDate.toISOString().slice(0, 10)}>{dateFmt.format(pubDate)}</time>
+  <Heading class="article-card__title">
     <a href={`/ajatuksia/${slug}`}>{title}</a>
-  </h2>
+  </Heading>
   <p class="article-card__ingress">{description}</p>
   {readingMinutes && (
     <p class="article-card__reading">{readingMinutes} min lukuaika</p>
