@@ -1,7 +1,5 @@
-/** Enable blur-up mode and mark images that finished loading before this script ran. */
+/** Mark images that finished loading before this script ran. */
 export function initProgressiveImages() {
-  document.documentElement.classList.add("progressive-images");
-
   document.querySelectorAll("[data-progressive-image]").forEach((wrapper) => {
     const full = wrapper.querySelector(".progressive-image__full");
     if (!(full instanceof HTMLImageElement)) return;

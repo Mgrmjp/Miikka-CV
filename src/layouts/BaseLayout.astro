@@ -52,7 +52,7 @@ const personSchema = {
     <meta name="theme-color" content="#fafafa" />
     <title>{title}</title>
     <script is:inline>
-      document.documentElement.classList.add("fonts-loading");
+      document.documentElement.classList.add("fonts-loading", "progressive-images");
       let userScrolled = false;
       const markScrolled = () => { userScrolled = true; };
       for (const evt of ["wheel", "touchstart", "keydown"]) {
